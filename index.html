@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Akrobatik-Kurse für Kinder &amp; Jugendliche in Teltow und Berlin — erstes Training kostenlos. Anfänger und Fortgeschrittene, Alter 6–16. Gruppenkurse und Personal Training.">
 
+<link rel="canonical" href="https://www.eltwistoacademy.de/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Marco Ranaldi">
+<meta name="geo.region" content="DE-BB">
+<meta name="geo.placename" content="Teltow, Berlin">
 <!-- Vorschaukarte beim Teilen (WhatsApp, Instagram, Facebook, LinkedIn ...).
      Die URLs müssen absolut sein - relative Pfade werden von den Scrapern ignoriert. -->
 <meta property="og:type" content="website">
@@ -380,8 +385,31 @@
     overflow:hidden;
     box-shadow:var(--shadow);
   }
-  .loc-map{width:100%; aspect-ratio:16/9; background:var(--line);}
+  .loc-map{width:100%; aspect-ratio:16/9; background:var(--line); position:relative;}
   .loc-map iframe{width:100%; height:100%; border:0; display:block;}
+  /* Karten-Platzhalter: die Karte wird erst nach einem Klick geladen, vorher
+     geht keine Anfrage an Google raus (Einwilligung nach § 25 Abs. 1 TDDDG).
+     Das Raster im Hintergrund deutet eine Karte an, ohne eine zu laden. */
+  .map-consent{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    gap:7px; padding:18px; background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .loc-card .map-consent svg{width:22px; height:22px; margin:0; color:var(--ink-soft);}
+  .map-consent b{font-family:'Bricolage Grotesque',sans-serif; font-size:1rem; color:var(--ink);}
+  .loc-card .map-consent p{font-size:12.5px; line-height:1.5; color:var(--ink-soft); margin:0; max-width:36ch;}
+  .loc-card .map-consent p a{font-size:inherit; font-weight:600; color:var(--ink-soft); text-decoration:underline;}
+  .map-consent-btn{
+    font-family:inherit; font-size:13.5px; font-weight:700; color:#fff;
+    background:var(--ink); border:0; border-radius:99px; padding:10px 22px;
+    margin-top:3px; cursor:pointer; transition:background .2s ease;
+  }
+  .map-consent-btn:hover{background:var(--flip);}
+  .loc-card .map-consent-alt{font-size:12px; font-weight:600; color:var(--ink-soft);}
   .loc-card-body{padding:26px;}
   .loc-card svg{width:26px; height:26px; margin-bottom:14px;}
   .loc-card h3{font-family:'Bricolage Grotesque',sans-serif; font-size:1.3rem; margin:0 0 8px;}
@@ -608,6 +636,431 @@
     section{padding:96px 64px;}
   }
 </style>
+<!-- Strukturierte Daten fuer Suchmaschinen: Betrieb, beide Trainingsorte,
+     Kurse mit Zeiten und Preisen, Personal Training und die FAQ.
+     Die FAQ-Eintraege sind aus dem sichtbaren Seitentext erzeugt - bei
+     Aenderungen an den Fragen bitte hier mitziehen. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "SportsOrganization"
+      ],
+      "@id": "https://www.eltwistoacademy.de/#organisation",
+      "name": "eltwistoacademy",
+      "description": "Akrobatik-Kurse und Personal Training für Kinder und Jugendliche in Teltow und Berlin.",
+      "url": "https://www.eltwistoacademy.de/",
+      "logo": "https://www.eltwistoacademy.de/assets/logo.png",
+      "image": "https://www.eltwistoacademy.de/assets/share.png",
+      "email": "eltwisto.marco@gmail.com",
+      "telephone": "+4915161525298",
+      "sport": "Akrobatik",
+      "founder": {
+        "@id": "https://www.eltwistoacademy.de/#marco"
+      },
+      "employee": {
+        "@id": "https://www.eltwistoacademy.de/#marco"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ruhlsdorfer Straße 32",
+        "postalCode": "14513",
+        "addressLocality": "Teltow",
+        "addressRegion": "Brandenburg",
+        "addressCountry": "DE"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Teltow"
+        },
+        {
+          "@type": "City",
+          "name": "Berlin"
+        }
+      ],
+      "location": [
+        {
+          "@id": "https://www.eltwistoacademy.de/#teltow"
+        },
+        {
+          "@id": "https://www.eltwistoacademy.de/#berlin"
+        }
+      ],
+      "knowsLanguage": "de"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.eltwistoacademy.de/#marco",
+      "name": "Marco Ranaldi",
+      "jobTitle": "Akrobatiktrainer",
+      "worksFor": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "image": "https://www.eltwistoacademy.de/assets/marco-960.jpg",
+      "description": "Akrobat seit 2016, Trainer seit 2020, ausgebildeter Sport- und Fitnesskaufmann."
+    },
+    {
+      "@type": [
+        "SportsActivityLocation",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.eltwistoacademy.de/#teltow",
+      "name": "eltwistoacademy — Teltow",
+      "sport": "Akrobatik",
+      "description": "Trainingsort in Teltow: Bambini Class (6–9 Jahre) und Junior Class (10–16 Jahre).",
+      "parentOrganization": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/#teltow",
+      "image": "https://www.eltwistoacademy.de/assets/share.png",
+      "email": "eltwisto.marco@gmail.com",
+      "telephone": "+4915161525298",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Iserstraße 8–10, Haus 1",
+        "postalCode": "14513",
+        "addressLocality": "Teltow",
+        "addressRegion": "Brandenburg",
+        "addressCountry": "DE"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "https://schema.org/Monday",
+          "opens": "16:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "https://schema.org/Wednesday",
+          "opens": "15:30",
+          "closes": "16:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "https://schema.org/Friday",
+          "opens": "16:00",
+          "closes": "17:00"
+        }
+      ],
+      "priceRange": "15–16 €"
+    },
+    {
+      "@type": [
+        "SportsActivityLocation",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.eltwistoacademy.de/#berlin",
+      "name": "eltwistoacademy — Berlin",
+      "sport": "Akrobatik",
+      "description": "Trainingsort im Inselsportclub Berlin: Airtrack Class (10–16 Jahre).",
+      "parentOrganization": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/#berlin",
+      "image": "https://www.eltwistoacademy.de/assets/share.png",
+      "email": "eltwisto.marco@gmail.com",
+      "telephone": "+4915161525298",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Motzener Straße 5",
+        "postalCode": "12277",
+        "addressLocality": "Berlin",
+        "addressRegion": "Berlin",
+        "addressCountry": "DE"
+      },
+      "containedInPlace": {
+        "@type": "Place",
+        "name": "Inselsportclub"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "https://schema.org/Monday",
+          "opens": "18:30",
+          "closes": "19:30"
+        }
+      ],
+      "priceRange": "16 €"
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.eltwistoacademy.de/#bambini-class",
+      "name": "Bambini Class",
+      "description": "Spielerisch aufgebautes Akrobatiktraining für Kinder von 6 bis 9 Jahren. Abwechslungsreiche Übungen, kleine Spiele und kreative Bewegungsaufgaben verbessern Kraft, Koordination und Körpergefühl. Das erste Training ist kostenlos.",
+      "url": "https://www.eltwistoacademy.de/#kurse",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "inLanguage": "de",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Kinder und Jugendliche",
+        "suggestedMinAge": 6,
+        "suggestedMaxAge": 9
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "15.00",
+        "priceCurrency": "EUR",
+        "category": "Einzeltraining",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/#kurse",
+        "validFrom": "2026-01-01"
+      },
+      "hasCourseInstance": [
+        {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "location": {
+            "@id": "https://www.eltwistoacademy.de/#teltow"
+          },
+          "instructor": {
+            "@id": "https://www.eltwistoacademy.de/#marco"
+          },
+          "courseSchedule": {
+            "@type": "Schedule",
+            "repeatFrequency": "P1W",
+            "byDay": "https://schema.org/Monday",
+            "startTime": "16:00",
+            "endTime": "17:00",
+            "scheduleTimezone": "Europe/Berlin"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.eltwistoacademy.de/#junior-class",
+      "name": "Junior Class",
+      "description": "Strukturiertes Akrobatiktraining für Kinder und Jugendliche von 10 bis 16 Jahren. Schwerpunkt auf turnerischen Elementen wie Bogengang, Flick-Flack und Salto, angepasst an das individuelle Können. Das erste Training ist kostenlos.",
+      "url": "https://www.eltwistoacademy.de/#kurse",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "inLanguage": "de",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Kinder und Jugendliche",
+        "suggestedMinAge": 10,
+        "suggestedMaxAge": 16
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "16.00",
+        "priceCurrency": "EUR",
+        "category": "Einzeltraining",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/#kurse",
+        "validFrom": "2026-01-01"
+      },
+      "hasCourseInstance": [
+        {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "location": {
+            "@id": "https://www.eltwistoacademy.de/#teltow"
+          },
+          "instructor": {
+            "@id": "https://www.eltwistoacademy.de/#marco"
+          },
+          "courseSchedule": {
+            "@type": "Schedule",
+            "repeatFrequency": "P1W",
+            "byDay": "https://schema.org/Wednesday",
+            "startTime": "15:30",
+            "endTime": "16:30",
+            "scheduleTimezone": "Europe/Berlin"
+          }
+        },
+        {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "location": {
+            "@id": "https://www.eltwistoacademy.de/#teltow"
+          },
+          "instructor": {
+            "@id": "https://www.eltwistoacademy.de/#marco"
+          },
+          "courseSchedule": {
+            "@type": "Schedule",
+            "repeatFrequency": "P1W",
+            "byDay": "https://schema.org/Friday",
+            "startTime": "16:00",
+            "endTime": "17:00",
+            "scheduleTimezone": "Europe/Berlin"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.eltwistoacademy.de/#airtrack-class",
+      "name": "Airtrack Class",
+      "description": "Akrobatiktraining auf der Airtrack für 10- bis 16-Jährige im Inselsportclub Berlin. Im Mittelpunkt stehen Technik, Koordination und Körperspannung. Für Anfänger und Fortgeschrittene, das erste Training ist kostenlos.",
+      "url": "https://www.eltwistoacademy.de/#kurse",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "inLanguage": "de",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Kinder und Jugendliche",
+        "suggestedMinAge": 10,
+        "suggestedMaxAge": 16
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "16.00",
+        "priceCurrency": "EUR",
+        "category": "Einzeltraining",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/#kurse",
+        "validFrom": "2026-01-01"
+      },
+      "hasCourseInstance": [
+        {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "location": {
+            "@id": "https://www.eltwistoacademy.de/#berlin"
+          },
+          "instructor": {
+            "@id": "https://www.eltwistoacademy.de/#marco"
+          },
+          "courseSchedule": {
+            "@type": "Schedule",
+            "repeatFrequency": "P1W",
+            "byDay": "https://schema.org/Monday",
+            "startTime": "18:30",
+            "endTime": "19:30",
+            "scheduleTimezone": "Europe/Berlin"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.eltwistoacademy.de/#personal-training",
+      "name": "Personal Training Akrobatik",
+      "serviceType": "Personal Training",
+      "description": "Akrobatik-Einzeltraining nach Absprache — gezielt an persönlichen Zielen wie Bogengang, Flick-Flack oder Salto, angepasst an Können und Lerntempo.",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/#personal-training",
+      "areaServed": [
+        {
+          "@id": "https://www.eltwistoacademy.de/#teltow"
+        },
+        {
+          "@id": "https://www.eltwistoacademy.de/#berlin"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "EUR",
+        "category": "Pro Einheit",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/#personal-training"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.eltwistoacademy.de/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mein Kind hat noch nie Akrobatik gemacht – ist das ein Problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Überhaupt nicht. Alle Kurse sind für Anfänger und Fortgeschrittene. Jedes Kind wird nach seinem eigenen Stand begleitet – wir fangen mit den Grundlagen an und steigern uns Schritt für Schritt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welcher Kurs passt zu meinem Kind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Bambini Class ist für die Jüngeren, die Junior Class und die Airtrack Class für die Älteren. Die genauen Altersgruppen, Zeiten und Orte findest du bei den Kursen. Wenn du unsicher bist, schreib mir einfach – wir finden gemeinsam den passenden Kurs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie läuft das kostenlose Probetraining ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du fragst das Probetraining über das Kontaktformular, per WhatsApp oder telefonisch an. Ich melde mich mit einem passenden Termin. Dein Kind trainiert ganz normal mit und ihr entscheidet danach in Ruhe, ob es weitergehen soll – ohne jede Verpflichtung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was muss mein Kind mitbringen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bequeme Sportkleidung und etwas zu trinken. Lange Haare bitte zusammenbinden und Schmuck vorher ablegen.Zum ersten Training bitte die ausgefüllte Einverständniserklärung (PDF) mitbringen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dürfen Eltern beim Training zuschauen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In die Halle können Eltern während des Trainings nicht mit hinein, damit sich die Kinder ganz auf das Training konzentrieren können. Durch die Glastür dürfen Sie aber gerne zuschauen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie funktionieren die 5er- und 10er-Karten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kannst jedes Training einzeln bezahlen oder eine 5er- bzw. 10er-Karte nehmen. Mit der Karte wird das einzelne Training günstiger. Die Preise stehen bei den Kursen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Kurs und Personal Training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In den Kursen trainiert dein Kind in einer Gruppe zu festen Wochenterminen. Im Personal Training trainieren wir eins zu eins, der Termin wird individuell abgesprochen und wir arbeiten gezielt an persönlichen Zielen wie Flick-Flack oder Salto. Das kostenlose Probetraining gilt für die Gruppenkurse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert, wenn ein Personal Training abgesagt werden muss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bestätigte Termine können bis 24 Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50 % des Preises berechnet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es Ferien oder Kurspausen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website bei den Kursen an."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.eltwistoacademy.de/#website",
+      "url": "https://www.eltwistoacademy.de/",
+      "name": "eltwistoacademy",
+      "inLanguage": "de-DE",
+      "publisher": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -849,8 +1302,14 @@
           </div>
           <div class="loc-grid">
             <div class="loc-card reveal" id="teltow">
-              <div class="loc-map">
-                <iframe src="https://www.google.com/maps?q=Iserstra%C3%9Fe%208-10%2C%2014513%20Teltow&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Karte: Teltow, Iserstraße 8-10"></iframe>
+              <div class="loc-map" data-map data-map-src="https://www.google.com/maps?q=Iserstra%C3%9Fe%208-10%2C%2014513%20Teltow&amp;output=embed" data-map-title="Karte: Teltow, Iserstraße 8-10">
+                <div class="map-consent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  <b>Karte von Google Maps</b>
+                  <p>Wird erst auf Klick geladen. Dabei geht deine IP-Adresse an Google. <a href="#" onclick="openLegal(event,'datenschutz')">Mehr dazu</a></p>
+                  <button type="button" class="map-consent-btn" onclick="kartenLaden()">Karte laden</button>
+                  <a class="map-consent-alt" href="https://www.google.com/maps/search/?api=1&amp;query=Iserstra%C3%9Fe%208-10%2C%2014513%20Teltow" target="_blank" rel="noopener">Stattdessen bei Google Maps öffnen →</a>
+                </div>
               </div>
               <div class="loc-card-body">
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--flip)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -860,8 +1319,14 @@
               </div>
             </div>
             <div class="loc-card reveal" id="berlin">
-              <div class="loc-map">
-                <iframe src="https://www.google.com/maps?q=Inselsportclub%2C%20Motzener%20Stra%C3%9Fe%205%2C%2012277%20Berlin&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Karte: Berlin, Motzener Straße 5"></iframe>
+              <div class="loc-map" data-map data-map-src="https://www.google.com/maps?q=Inselsportclub%2C%20Motzener%20Stra%C3%9Fe%205%2C%2012277%20Berlin&amp;output=embed" data-map-title="Karte: Berlin, Motzener Straße 5">
+                <div class="map-consent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  <b>Karte von Google Maps</b>
+                  <p>Wird erst auf Klick geladen. Dabei geht deine IP-Adresse an Google. <a href="#" onclick="openLegal(event,'datenschutz')">Mehr dazu</a></p>
+                  <button type="button" class="map-consent-btn" onclick="kartenLaden()">Karte laden</button>
+                  <a class="map-consent-alt" href="https://www.google.com/maps/search/?api=1&amp;query=Inselsportclub%2C%20Motzener%20Stra%C3%9Fe%205%2C%2012277%20Berlin" target="_blank" rel="noopener">Stattdessen bei Google Maps öffnen →</a>
+                </div>
               </div>
               <div class="loc-card-body">
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -994,7 +1459,8 @@
               <p>Bist du unter 16 Jahre alt, schick deine Anfrage bitte über eine erziehungsberechtigte Person (Art. 8 DSGVO).</p>
 
               <h3>5. Cookies und Tracking</h3>
-              <p>Diese Website selbst setzt keine Cookies und bindet keine Analyse-, Werbe- oder Tracking-Dienste ein. Dein Surfverhalten wird von mir nicht ausgewertet und es werden keine Profile gebildet. Beim Laden der eingebundenen Karten kann Google eigene Cookies setzen — siehe Punkt 8.</p>
+              <p>Diese Website selbst setzt keine Cookies und bindet keine Analyse-, Werbe- oder Tracking-Dienste ein. Dein Surfverhalten wird von mir nicht ausgewertet und es werden keine Profile gebildet.</p>
+              <p>Eine einzige Ausnahme gibt es: Lädst du eine der Karten per Klick, merkt sich die Seite diese Entscheidung im sogenannten sessionStorage deines Browsers, damit du nicht auf jeder Karte erneut klicken musst. Dieser Eintrag enthält keine personenbezogenen Daten und wird gelöscht, sobald du den Browser-Tab schließt. Google selbst kann beim Laden der Karte eigene Cookies setzen — siehe Punkt 8.</p>
 
               <h3>6. Hosting</h3>
               <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite überträgt dein Browser technisch notwendige Daten an GitHub — unter anderem IP-Adresse, Browsertyp, Betriebssystem und Zeitpunkt des Zugriffs. Diese werden dort in Server-Logfiles verarbeitet.</p>
@@ -1004,8 +1470,9 @@
               <p>Die auf dieser Website verwendeten Schriftarten sind lokal eingebunden und werden zusammen mit der Seite ausgeliefert. Es wird dafür keine Verbindung zu Servern von Google Fonts aufgebaut und deine IP-Adresse wird zu diesem Zweck nicht an Dritte übertragen.</p>
 
               <h3>8. Google Maps</h3>
-              <p>Bei den Trainingsorten sind Karten des Dienstes Google Maps eingebunden. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Beim Aufruf der Seite wird die Karte von einem Google-Server geladen; dabei wird deine IP-Adresse an Google übertragen, und es können Daten auch an Server in den USA übermittelt werden.</p>
-              <p>Die Einbindung erfolgt, damit du die Trainingsorte leicht findest (Art. 6 Abs. 1 lit. f DSGVO). Wenn du das nicht möchtest, kannst du das Laden der Karten über die Einstellungen deines Browsers unterbinden. Mehr dazu in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+              <p>Bei den Trainingsorten sind Karten des Dienstes Google Maps eingebunden. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
+              <p><b>Die Karten werden nicht automatisch geladen.</b> An ihrer Stelle siehst du zunächst einen Platzhalter. Solange du dort nicht auf „Karte laden" klickst, baut diese Website keinerlei Verbindung zu Google auf. Erst mit deinem Klick wird die Karte von einem Google-Server geladen; dabei wird deine IP-Adresse an Google übertragen, es können Daten auch an Server in den USA übermittelt werden und Google kann eigene Cookies setzen.</p>
+              <p>Rechtsgrundlage ist deine Einwilligung, die du mit dem Klick auf „Karte laden" erteilst (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Du kannst sie jederzeit widerrufen, indem du den Browser-Tab schließt oder die Seite neu lädst — danach steht wieder der Platzhalter da. Möchtest du die Karte gar nicht laden, findest du die vollständigen Adressen beider Trainingsorte auch als Text direkt unter den Karten. Mehr zur Datenverarbeitung durch Google in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
 
               <h3>9. Deine Rechte</h3>
               <p>Du hast jederzeit das Recht auf:</p>
@@ -1035,7 +1502,7 @@
             <p class="eyebrow">Rechtliches</p>
             <h2 id="imp-title">Impressum</h2>
             <div class="legal-body">
-              <p class="legal-lead">Angaben gemäß § 5 TMG</p>
+              <p class="legal-lead">Angaben gemäß § 5 DDG</p>
               <div class="legal-fields">
                 <div class="legal-field"><span class="field-label">Name</span><span class="field-value">Marco Ranaldi</span></div>
                 <div class="legal-field"><span class="field-label">Unternehmen</span><span class="field-value">eltwistoacademy</span></div>
@@ -1044,7 +1511,7 @@
                 <div class="legal-field"><span class="field-label">Unternehmensform</span><span class="field-value">Einzelunternehmen</span></div>
                 <div class="legal-field"><span class="field-label">Umsatzsteuer</span><span class="field-value">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</span></div>
               </div>
-              <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+              <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
               <p>Marco Ranaldi<br>Anschrift wie oben</p>
             </div>
           </div>
@@ -1108,6 +1575,29 @@
   document.querySelectorAll('#mmenu a').forEach(link=>{
     link.addEventListener('click', closeMenu);
   });
+
+  // ===== Google Maps erst auf Klick laden =====
+  // Vor dem Klick steht nur ein Platzhalter in der Karte - es geht keine einzige
+  // Anfrage an Google raus. Die Einwilligung gilt fuer beide Karten und nur fuer
+  // diesen Besuch: sessionStorage wird beim Schliessen des Tabs geleert.
+  function karteEinsetzen(box){
+    if(box.dataset.geladen) return;
+    box.dataset.geladen = '1';
+    const rahmen = document.createElement('iframe');
+    rahmen.src = box.dataset.mapSrc;
+    rahmen.title = box.dataset.mapTitle;
+    rahmen.loading = 'lazy';
+    rahmen.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceChildren(rahmen);
+  }
+  function kartenLaden(){
+    // Privates Surfen kann sessionStorage sperren - die Karten sollen trotzdem laden.
+    try{ sessionStorage.setItem('kartenOk','1'); }catch(e){}
+    document.querySelectorAll('.loc-map[data-map]').forEach(karteEinsetzen);
+  }
+  try{
+    if(sessionStorage.getItem('kartenOk') === '1') kartenLaden();
+  }catch(e){}
 
   function openLegal(e, id){
     e.preventDefault();

@@ -1,0 +1,5 @@
+# eltwistoacademy — alles darf indexiert werden.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.eltwistoacademy.de/sitemap.xml
