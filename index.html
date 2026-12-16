@@ -314,6 +314,7 @@
   }
   .class-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
   .class-top h3{font-family:'Bricolage Grotesque',sans-serif; font-size:1.3rem; margin:0; color:#fff;}
+  /* Aktuell an keiner Karte dran — bleibt fuer den naechsten neuen Kurs stehen. */
   .new-badge{
     font-family:'Inter',sans-serif; font-size:9.5px; font-weight:700;
     background:var(--flip); color:#fff; text-transform:uppercase; letter-spacing:.04em;
@@ -711,7 +712,7 @@
       "@id": "https://www.eltwistoacademy.de/#teltow",
       "name": "eltwistoacademy — Teltow",
       "sport": "Akrobatik",
-      "description": "Trainingsort in Teltow: Bambini Class (6–9 Jahre) und Junior Class (10–16 Jahre).",
+      "description": "Trainingsort in Teltow: Bambini Class für Kinder von 6 bis 9 Jahren.",
       "parentOrganization": {
         "@id": "https://www.eltwistoacademy.de/#organisation"
       },
@@ -733,21 +734,9 @@
           "dayOfWeek": "https://schema.org/Monday",
           "opens": "16:00",
           "closes": "17:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "https://schema.org/Wednesday",
-          "opens": "15:30",
-          "closes": "16:30"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "https://schema.org/Friday",
-          "opens": "16:00",
-          "closes": "17:00"
         }
       ],
-      "priceRange": "15–16 €"
+      "priceRange": "15 €"
     },
     {
       "@type": [
@@ -757,7 +746,7 @@
       "@id": "https://www.eltwistoacademy.de/#berlin",
       "name": "eltwistoacademy — Berlin",
       "sport": "Akrobatik",
-      "description": "Trainingsort im Inselsportclub Berlin: Airtrack Class (10–16 Jahre).",
+      "description": "Trainingsort im Inselsportclub Berlin: Junior Class für Kinder und Jugendliche von 10 bis 16 Jahren.",
       "parentOrganization": {
         "@id": "https://www.eltwistoacademy.de/#organisation"
       },
@@ -780,9 +769,9 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "https://schema.org/Monday",
-          "opens": "18:30",
-          "closes": "19:30"
+          "dayOfWeek": "https://schema.org/Wednesday",
+          "opens": "17:00",
+          "closes": "18:00"
         }
       ],
       "priceRange": "16 €"
@@ -837,71 +826,7 @@
       "@type": "Course",
       "@id": "https://www.eltwistoacademy.de/#junior-class",
       "name": "Junior Class",
-      "description": "Strukturiertes Akrobatiktraining für Kinder und Jugendliche von 10 bis 16 Jahren. Schwerpunkt auf turnerischen Elementen wie Bogengang, Flick-Flack und Salto, angepasst an das individuelle Können. Das erste Training ist kostenlos.",
-      "url": "https://www.eltwistoacademy.de/#kurse",
-      "provider": {
-        "@id": "https://www.eltwistoacademy.de/#organisation"
-      },
-      "inLanguage": "de",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Kinder und Jugendliche",
-        "suggestedMinAge": 10,
-        "suggestedMaxAge": 16
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "16.00",
-        "priceCurrency": "EUR",
-        "category": "Einzeltraining",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.eltwistoacademy.de/#kurse",
-        "validFrom": "2026-01-01"
-      },
-      "hasCourseInstance": [
-        {
-          "@type": "CourseInstance",
-          "courseMode": "Onsite",
-          "location": {
-            "@id": "https://www.eltwistoacademy.de/#teltow"
-          },
-          "instructor": {
-            "@id": "https://www.eltwistoacademy.de/#marco"
-          },
-          "courseSchedule": {
-            "@type": "Schedule",
-            "repeatFrequency": "P1W",
-            "byDay": "https://schema.org/Wednesday",
-            "startTime": "15:30",
-            "endTime": "16:30",
-            "scheduleTimezone": "Europe/Berlin"
-          }
-        },
-        {
-          "@type": "CourseInstance",
-          "courseMode": "Onsite",
-          "location": {
-            "@id": "https://www.eltwistoacademy.de/#teltow"
-          },
-          "instructor": {
-            "@id": "https://www.eltwistoacademy.de/#marco"
-          },
-          "courseSchedule": {
-            "@type": "Schedule",
-            "repeatFrequency": "P1W",
-            "byDay": "https://schema.org/Friday",
-            "startTime": "16:00",
-            "endTime": "17:00",
-            "scheduleTimezone": "Europe/Berlin"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "Course",
-      "@id": "https://www.eltwistoacademy.de/#airtrack-class",
-      "name": "Airtrack Class",
-      "description": "Akrobatiktraining auf der Airtrack für 10- bis 16-Jährige im Inselsportclub Berlin. Im Mittelpunkt stehen Technik, Koordination und Körperspannung. Für Anfänger und Fortgeschrittene, das erste Training ist kostenlos.",
+      "description": "Strukturiertes Akrobatiktraining für Kinder und Jugendliche von 10 bis 16 Jahren im Inselsportclub Berlin. Schwerpunkt auf turnerischen Elementen wie Bogengang, Flick-Flack und Salto, angepasst an das individuelle Können. Das erste Training ist kostenlos.",
       "url": "https://www.eltwistoacademy.de/#kurse",
       "provider": {
         "@id": "https://www.eltwistoacademy.de/#organisation"
@@ -935,9 +860,9 @@
           "courseSchedule": {
             "@type": "Schedule",
             "repeatFrequency": "P1W",
-            "byDay": "https://schema.org/Monday",
-            "startTime": "18:30",
-            "endTime": "19:30",
+            "byDay": "https://schema.org/Wednesday",
+            "startTime": "17:00",
+            "endTime": "18:00",
             "scheduleTimezone": "Europe/Berlin"
           }
         }
@@ -987,7 +912,7 @@
           "name": "Welcher Kurs passt zu meinem Kind?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die Bambini Class ist für die Jüngeren, die Junior Class und die Airtrack Class für die Älteren. Die genauen Altersgruppen, Zeiten und Orte findest du bei den Kursen. Wenn du unsicher bist, schreib mir einfach – wir finden gemeinsam den passenden Kurs."
+            "text": "Die Bambini Class ist für die Jüngeren, die Junior Class für die Älteren. Die genauen Altersgruppen, Zeiten und Orte findest du bei den Kursen. Wenn du unsicher bist, schreib mir einfach – wir finden gemeinsam den passenden Kurs."
           }
         },
         {
@@ -1168,12 +1093,12 @@
         <section class="schedule" id="kurse">
           <div class="section-head">
             <p class="eyebrow reveal">Kurse &amp; Preise</p>
-            <h2 class="reveal">Drei Kurse, ein Ziel.</h2>
+            <h2 class="reveal">Zwei Kurse, ein Ziel.</h2>
             <p class="schedule-sub reveal">Feste Wochentermine in Teltow &amp; Berlin — einzeln buchbar oder als 5er-/10er-Karte. Das erste Training ist kostenlos.</p>
           </div>
 
           <div class="class-grid">
-            <div class="class-card reveal">
+            <div class="class-card reveal" id="bambini-class">
               <div class="class-top">
                 <h3>Bambini Class</h3>
                 <span class="age-badge">6–9 Jahre</span>
@@ -1196,7 +1121,7 @@
               <p class="class-note">Einverständniserklärung beim ersten Training mitbringen *</p>
             </div>
 
-            <div class="class-card reveal">
+            <div class="class-card reveal" id="junior-class">
               <div class="class-top">
                 <h3>Junior Class</h3>
                 <span class="age-badge">10–16 Jahre</span>
@@ -1204,13 +1129,8 @@
               <div class="class-schedule">
                 <div class="schedule-row">
                   <span class="day-mono">MI</span>
-                  <span class="row-time">15:30 – 16:30</span>
-                  <span class="tag tag-teltow">Teltow</span>
-                </div>
-                <div class="schedule-row">
-                  <span class="day-mono">FR</span>
-                  <span class="row-time">16:00 – 17:00</span>
-                  <span class="tag tag-teltow">Teltow</span>
+                  <span class="row-time">17:00 – 18:00</span>
+                  <span class="tag tag-berlin">Berlin</span>
                 </div>
               </div>
               <p class="class-desc">Das Training ist strukturiert aufgebaut und fördert gezielt Kraft, Koordination und Technik. Der Schwerpunkt liegt auf dem Erlernen turnerischer Elemente wie Bogengang, Flick-Flack und Salto – angepasst an das individuelle Können der Teilnehmenden.</p>
@@ -1221,29 +1141,6 @@
                 <div class="price-row"><span>10er-Karte</span><b>140,00 €</b></div>
               </div>
               <a class="btn btn-primary" href="#kontakt" data-kurs="Junior Class">Probetraining anfragen</a>
-              <p class="class-note">Einverständniserklärung beim ersten Training mitbringen *</p>
-            </div>
-
-            <div class="class-card reveal" id="airtrack-class">
-              <div class="class-top">
-                <h3>Airtrack Class <span class="new-badge">Neu</span></h3>
-                <span class="age-badge">10–16 Jahre</span>
-              </div>
-              <div class="class-schedule">
-                <div class="schedule-row">
-                  <span class="day-mono">MO</span>
-                  <span class="row-time">18:30 – 19:30</span>
-                  <span class="tag tag-berlin">Berlin</span>
-                </div>
-              </div>
-              <p class="class-desc">Ab dem 2.11.2026 startet die neue Airtrack Class im Inselsportclub. Auf der Airtrack werden neue Bewegungen leichter erlernt und bestehende Fähigkeiten gezielt verbessert — im Mittelpunkt stehen Technik, Koordination, Körperspannung und jede Menge Spaß. Geeignet für Anfänger und Fortgeschrittene.</p>
-              <div class="price-table">
-                <div class="price-row price-row-trial"><span>Probetraining</span><b>kostenlos</b></div>
-                <div class="price-row"><span>Pro Training</span><b>16,00 €</b></div>
-                <div class="price-row"><span>5er-Karte</span><b>75,00 €</b></div>
-                <div class="price-row"><span>10er-Karte</span><b>140,00 €</b></div>
-              </div>
-              <a class="btn btn-primary" href="#kontakt" data-kurs="Airtrack Class">Probetraining anfragen</a>
               <p class="class-note">Einverständniserklärung beim ersten Training mitbringen *</p>
             </div>
           </div>
@@ -1314,8 +1211,8 @@
               <div class="loc-card-body">
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--flip)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                 <h3>Teltow</h3>
-                <p>Iserstraße 8–10, 14513 Teltow (Haus 1)<br>Montags, mittwochs und freitags — für zwei Altersgruppen.</p>
-                <a href="#kurse">Preise &amp; Zeiten ansehen →</a>
+                <p>Iserstraße 8–10, 14513 Teltow (Haus 1)<br>Bambini Class montags 16:00–17:00 Uhr, für 6- bis 9-Jährige.</p>
+                <a href="#bambini-class">Preise &amp; Zeiten ansehen →</a>
               </div>
             </div>
             <div class="loc-card reveal" id="berlin">
@@ -1331,8 +1228,8 @@
               <div class="loc-card-body">
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                 <h3>Berlin</h3>
-                <p>Inselsportclub, Motzener Straße 5, 12277 Berlin<br>Airtrack Class montags 18:30–19:30 Uhr, ab dem 2.11.2026.</p>
-                <a href="#airtrack-class">Preise &amp; Zeiten ansehen →</a>
+                <p>Inselsportclub, Motzener Straße 5, 12277 Berlin<br>Junior Class mittwochs 17:00–18:00 Uhr, für 10- bis 16-Jährige.</p>
+                <a href="#junior-class">Preise &amp; Zeiten ansehen →</a>
               </div>
             </div>
           </div>
@@ -1351,7 +1248,7 @@
             </details>
             <details class="faq-item reveal">
               <summary>Welcher Kurs passt zu meinem Kind?</summary>
-              <div class="faq-answer"><p>Die Bambini Class ist für die Jüngeren, die Junior Class und die Airtrack Class für die Älteren. Die genauen Altersgruppen, Zeiten und Orte findest du bei den <a href="#kurse">Kursen</a>. Wenn du unsicher bist, schreib mir einfach – wir finden gemeinsam den passenden Kurs.</p></div>
+              <div class="faq-answer"><p>Die Bambini Class ist für die Jüngeren, die Junior Class für die Älteren. Die genauen Altersgruppen, Zeiten und Orte findest du bei den <a href="#kurse">Kursen</a>. Wenn du unsicher bist, schreib mir einfach – wir finden gemeinsam den passenden Kurs.</p></div>
             </details>
             <details class="faq-item reveal">
               <summary>Wie läuft das kostenlose Probetraining ab?</summary>
@@ -1536,25 +1433,31 @@
   </a>
 
 <script>
-  // Alte Lesezeichen und Suchtreffer zeigen noch auf #einzeltraining —
-  // die Sektion heisst jetzt #personal-training. Hash still umbiegen.
-  let alterAnker = false;
-  function zumPersonalTraining(){
-    const ziel = document.getElementById('personal-training');
+  // Alte Lesezeichen und Suchtreffer zeigen noch auf Anker, die es so nicht mehr gibt:
+  // #einzeltraining heisst inzwischen #personal-training, und die Airtrack Class ist
+  // ganz entfallen — die landet bei der Kursuebersicht. Hash still umbiegen.
+  const ALTE_ANKER = {
+    '#einzeltraining': 'personal-training',
+    '#airtrack-class': 'kurse'
+  };
+  let letztesZiel = '';
+  function zumAnker(id){
+    const ziel = document.getElementById(id);
     // Direkt springen wie bei einem normalen Anker, nicht ueber die ganze Seite gleiten.
     if(ziel) ziel.scrollIntoView({behavior:'instant', block:'start'});
   }
   function altenAnkerUmleiten(){
-    if(location.hash !== '#einzeltraining') return;
-    alterAnker = true;
-    zumPersonalTraining();
+    const neu = ALTE_ANKER[location.hash];
+    if(!neu) return;
+    letztesZiel = neu;
+    zumAnker(neu);
     // Adresszeile aufraeumen; schlaegt das fehl, bleibt der Sprung trotzdem stehen.
-    try{ history.replaceState(null, '', '#personal-training'); }catch(e){}
+    try{ history.replaceState(null, '', '#' + neu); }catch(e){}
   }
   altenAnkerUmleiten();
   window.addEventListener('hashchange', altenAnkerUmleiten);
   // Bilder aendern die Seitenhoehe noch nach dem Skript — danach nachjustieren.
-  window.addEventListener('load', function(){ if(alterAnker) zumPersonalTraining(); });
+  window.addEventListener('load', function(){ if(letztesZiel) zumAnker(letztesZiel); });
 
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
