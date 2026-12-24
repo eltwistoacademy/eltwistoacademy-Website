@@ -108,26 +108,31 @@
   }
 
   :root{
-    --ink:#17213B;
-    --ink-soft:rgba(23,33,59,0.68);
-    --paper:#F3F4EE;
+    --ink:#2B2250;
+    --ink-soft:rgba(43,34,80,0.70);
+    --paper:#FFFBF2;
     --paper-card:#FFFFFF;
-    --line:rgba(23,33,59,0.12);
-    --flip:#C43E0C;
-    --flip-deep:#A33209;
-    --flip-tint:#FDECE3;
-    --yellow:#FFC93C;
-    --yellow-tint:#FFF6DC;
-    --yellow-ink:#7A5A00;
-    --teal:#1F9E93;
-    --teal-tint:#E3F6F4;
-    --teal-ink:#0F5A54;
-    --shadow: 0 1px 2px rgba(23,33,59,0.06), 0 8px 24px rgba(23,33,59,0.08);
+    --line:rgba(43,34,80,0.14);
+    --flip:#D62B63;
+    --flip-deep:#AE1C4C;
+    --flip-tint:#FFE4EC;
+    --yellow:#FFB300;
+    --yellow-tint:#FFF0C9;
+    --yellow-ink:#6E4E00;
+    --teal:#14857A;
+    --teal-tint:#DFF6F2;
+    --teal-ink:#0A5A52;
+    --lilac:#F2EDFF;
+    --shadow: 0 1px 2px rgba(43,34,80,0.05), 0 8px 24px rgba(43,34,80,0.08);
+    /* Sticker-Schatten: harte, versetzte Kante statt Weichzeichner. Gehoert
+       immer mit einer Kontur in --ink zusammen. */
+    --pop: 4px 5px 0 var(--ink);
+    --pop-sm: 3px 3px 0 var(--ink);
     /* Runde Ecken: --r-band fuer die farbigen Baender, --r-card fuer Karten,
        --r-field fuer Eingabefelder, 99px fuer alles Pillenfoermige. */
-    --r-band:32px;
-    --r-card:24px;
-    --r-field:14px;
+    --r-band:36px;
+    --r-card:26px;
+    --r-field:16px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -155,7 +160,7 @@
     position:sticky; top:0; z-index:40;
     display:flex; align-items:center; justify-content:space-between;
     padding:16px 20px;
-    background:rgba(243,244,238,0.86);
+    background:rgba(255,251,242,0.88);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
@@ -163,9 +168,15 @@
   .logo-icon{height:26px; width:auto; display:block; flex-shrink:0;}
   .logo b{font-size:19px; font-weight:800; letter-spacing:-0.01em;}
   .logo span{font-size:11px; color:var(--flip); font-weight:600; letter-spacing:.08em; text-transform:uppercase;}
-  .nav-links{display:none; align-items:center; gap:28px; font-size:14px; font-weight:500;}
-  .nav-links a{text-decoration:none; opacity:.82; transition:.15s;}
-  .nav-links a:hover{opacity:1; color:var(--flip);}
+  .nav-links{display:none; align-items:center; gap:6px; font-size:14px; font-weight:700;}
+  .nav-links a{
+    text-decoration:none; padding:8px 14px; border-radius:99px;
+    border:2px solid transparent; transition:.15s;
+  }
+  .nav-links a:hover{background:var(--flip-tint); border-color:var(--ink);}
+  /* Letzter Punkt ist der Kontakt — der darf als gefuellter Knopf auffallen. */
+  .nav-links a:last-child{background:var(--flip); color:#fff; border-color:var(--ink); box-shadow:2px 2px 0 var(--ink);}
+  .nav-links a:last-child:hover{background:var(--flip-deep);}
   .burger{
     display:flex; align-items:center; justify-content:center;
     width:38px; height:38px; border-radius:14px; border:1px solid var(--line);
@@ -177,7 +188,7 @@
      erscheint und nicht oben im Dokument aufklappt. */
   .menu-backdrop{
     position:fixed; inset:0; z-index:150;
-    background:rgba(23,33,59,0.45);
+    background:rgba(43,34,80,0.45);
     opacity:0; visibility:hidden; transition:opacity .28s ease, visibility .28s;
   }
   .menu-backdrop.open{opacity:1; visibility:visible;}
@@ -187,7 +198,7 @@
     display:flex; flex-direction:column; gap:2px;
     padding:14px 22px calc(24px + env(safe-area-inset-bottom));
     background:var(--paper); border-left:1px solid var(--line);
-    box-shadow:-24px 0 60px rgba(23,33,59,0.18);
+    box-shadow:-24px 0 60px rgba(43,34,80,0.18);
     overflow-y:auto; overscroll-behavior:contain;
     transform:translateX(100%); visibility:hidden;
     transition:transform .28s ease, visibility .28s;
@@ -213,13 +224,18 @@
   .hero{ padding:28px 20px 40px; position:relative; overflow:hidden;}
   .pill{
     display:inline-flex; align-items:center; gap:7px;
-    background:var(--paper-card); border:1px solid var(--line);
-    padding:6px 12px; border-radius:99px; font-size:12px; font-weight:600;
-    box-shadow:var(--shadow); margin-bottom:22px;
+    background:var(--paper-card); border:2px solid var(--ink);
+    padding:7px 14px; border-radius:99px; font-size:12px; font-weight:700;
+    box-shadow:var(--pop-sm); margin-bottom:22px;
   }
   .pill .dot{width:6px;height:6px;border-radius:50%; background:var(--flip);}
-  /* Einstiegsangebot im Hero hervorheben */
-  .pill-offer{background:var(--yellow-tint); border-color:rgba(122,90,0,0.22); color:var(--yellow-ink);}
+  /* Einstiegsangebot im Hero: Sprechblase statt Pille — sie spricht das Kind an. */
+  .pill-offer{
+    background:var(--teal); color:#fff; border-color:var(--ink);
+    border-radius:22px 22px 22px 6px; padding:10px 18px;
+    font-size:14px; font-weight:800; transform:rotate(-2deg);
+  }
+  .pill-offer .dot{background:#fff;}
   .eyebrow{
     font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.06em;
     text-transform:uppercase; color:var(--flip); font-weight:700; margin:0 0 12px;
@@ -236,16 +252,27 @@
     max-width:46ch; margin:0 0 28px;
   }
   .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px;}
+  /* Knoepfe als Sticker: Kontur plus harter Schatten, der beim Klick
+     "eingedrueckt" wird. */
   .btn{
     display:inline-flex; align-items:center; gap:8px;
-    padding:14px 22px; border-radius:99px; font-weight:700; font-size:14.5px;
-    text-decoration:none; border:1.5px solid transparent; transition:.15s;
+    padding:14px 24px; border-radius:99px; font-weight:800; font-size:15px;
+    text-decoration:none; border:2.5px solid var(--ink); box-shadow:var(--pop);
+    transition:transform .12s ease, box-shadow .12s ease, background .15s;
   }
+  .btn:hover{transform:translate(2px,3px); box-shadow:1px 2px 0 var(--ink);}
   .btn-primary{background:var(--flip); color:#fff;}
   .btn-primary:hover{background:var(--flip-deep);}
-  .btn-ghost{border-color:var(--ink); color:var(--ink);}
-  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
-  .trust-line{font-size:13px; color:var(--ink-soft); font-weight:500;}
+  .btn-ghost{background:var(--paper-card); color:var(--ink);}
+  .btn-ghost:hover{background:var(--flip-tint);}
+  @media (prefers-reduced-motion: reduce){
+    .btn{transition:background .15s;}
+    .btn:hover{transform:none; box-shadow:var(--pop);}
+  }
+  .trust-line{font-size:13px; color:var(--ink-soft); font-weight:600;}
+  /* Drei Strichfiguren unter den Knoepfen: Sprung, Handstand, Bruecke. */
+  .hero-figs{display:flex; gap:16px; margin-top:26px;}
+  .hero-figs svg{width:52px; height:62px; flex-shrink:0;}
 
   /* ===================== SECTION SHELLS ===================== */
   section{padding:56px 20px;}
@@ -269,8 +296,9 @@
   .chip-list{display:flex; flex-direction:column; gap:10px; margin-top:24px;}
   .chip{
     display:flex; align-items:center; gap:12px;
-    background:var(--paper-card); border:1px solid var(--line);
-    border-radius:18px; padding:13px 15px; font-size:13.5px; font-weight:600;
+    background:var(--paper-card); border:2.5px solid var(--ink);
+    border-radius:18px; padding:13px 15px; font-size:13.5px; font-weight:700;
+    box-shadow:var(--pop-sm);
   }
   .chip svg{width:20px; height:20px; flex-shrink:0; color:var(--flip);}
 
@@ -280,40 +308,49 @@
   .courses-intro-text p{font-size:15.5px; line-height:1.7; color:var(--ink-soft); margin:0 0 16px;}
   .value-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
   .value-chip{
-    background:var(--paper-card); border:1px solid var(--line);
+    background:var(--paper-card); border:2.5px solid var(--ink);
     border-radius:99px; padding:10px 18px; font-size:13px; font-weight:700;
-    box-shadow:var(--shadow);
+    box-shadow:var(--pop-sm);
   }
 
-  /* ===================== SCHEDULE (dark band) ===================== */
+  /* ===================== SCHEDULE (helles Band) ===================== */
   /* Kurse und Personal Training sind zwei Sektionen, sollen aber als ein rundes
-     dunkles Band wirken: oben rundet die Kurs-Sektion, unten das Personal Training. */
-  .schedule{background:var(--ink); color:#F3F4EE; border-radius:var(--r-band) var(--r-band) 0 0; margin-top:14px;}
-  .schedule .eyebrow{color:var(--yellow);}
-  .schedule h2{color:#fff;}
-  .schedule-sub{color:rgba(243,244,238,.6); font-size:14.5px; margin-top:10px; max-width:50ch;}
+     Band wirken: oben rundet die Kurs-Sektion, unten das Personal Training.
+     Frueher dunkelblau — jetzt helles Flieder, damit die farbigen Kurskarten
+     darauf wirken koennen. */
+  .schedule{background:var(--lilac); color:var(--ink); border-radius:var(--r-band) var(--r-band) 0 0; margin-top:14px;}
+  .schedule .eyebrow{color:var(--flip);}
+  .schedule h2{color:var(--ink);}
+  .schedule-sub{color:var(--ink-soft); font-size:14.5px; margin-top:10px; max-width:50ch;}
   .schedule-pause{
     display:inline-flex; align-items:center; gap:8px; margin:14px 0 0;
-    font-size:13px; font-weight:600; color:rgba(243,244,238,.75);
-    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+    font-size:13px; font-weight:700; color:var(--ink);
+    background:var(--paper-card); border:2px solid var(--ink);
     padding:7px 13px; border-radius:99px;
   }
-  .schedule-pause .dot{width:6px; height:6px; border-radius:50%; background:var(--yellow); flex-shrink:0;}
+  .schedule-pause .dot{width:6px; height:6px; border-radius:50%; background:var(--flip); flex-shrink:0;}
   .tag{
-    font-size:11px; font-weight:700; padding:5px 10px; border-radius:99px;
+    font-size:11px; font-weight:700; padding:4px 10px; border-radius:99px;
     white-space:nowrap; text-transform:uppercase; letter-spacing:.03em;
+    border:1.5px solid var(--ink);
   }
   .tag-teltow{background:var(--yellow-tint); color:var(--yellow-ink);}
   .tag-berlin{background:var(--teal-tint); color:var(--teal-ink);}
 
   .class-grid{margin-top:30px; display:grid; grid-template-columns:1fr; gap:18px;}
+  /* Jeder Kurs hat seine eigene Farbwelt — so ist der Stundenplan auf einen
+     Blick auseinanderzuhalten. */
   .class-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.1);
+    background:var(--paper-card);
+    border:3px solid var(--ink);
     border-radius:var(--r-card); padding:24px;
+    box-shadow:var(--pop);
   }
+  #bambini-class{background:var(--flip-tint);}
+  #junior-class{background:var(--teal-tint);}
+  .single .class-card{background:var(--yellow-tint);}
   .class-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
-  .class-top h3{font-family:'Bricolage Grotesque',sans-serif; font-size:1.3rem; margin:0; color:#fff;}
+  .class-top h3{font-family:'Bricolage Grotesque',sans-serif; font-size:1.35rem; margin:0; color:var(--ink);}
   /* Aktuell an keiner Karte dran — bleibt fuer den naechsten neuen Kurs stehen. */
   .new-badge{
     font-family:'Inter',sans-serif; font-size:9.5px; font-weight:700;
@@ -322,7 +359,7 @@
   }
   .age-badge{
     font-family:'Space Mono',monospace; font-size:11.5px; font-weight:700;
-    background:rgba(255,201,60,0.14); color:var(--yellow);
+    background:var(--ink); color:#fff;
     padding:5px 11px; border-radius:99px; white-space:nowrap;
   }
   .class-schedule{display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
@@ -330,61 +367,63 @@
     display:flex; align-items:center; gap:12px;
     font-family:'Space Mono',monospace; font-size:13.5px;
   }
-  .schedule-row .day-mono{color:var(--yellow); font-weight:700; width:26px; flex-shrink:0;}
+  .schedule-row .day-mono{color:var(--flip); font-weight:700; width:26px; flex-shrink:0;}
   .schedule-row .row-time{flex:1; font-weight:700;}
-  .class-desc{font-size:13.5px; line-height:1.65; color:rgba(243,244,238,.7); margin:0 0 20px;}
-  .price-table{border-top:1px solid rgba(255,255,255,0.12); margin-bottom:18px;}
+  .class-desc{font-size:14px; line-height:1.65; color:var(--ink-soft); margin:0 0 20px;}
+  .price-table{border-top:2px solid var(--ink); margin-bottom:18px;}
   .price-row{
     display:flex; justify-content:space-between; align-items:center;
-    padding:11px 0; border-bottom:1px solid rgba(255,255,255,0.08);
+    padding:11px 0; border-bottom:1px solid rgba(43,34,80,0.14);
     font-size:13.5px;
   }
-  .price-row span{color:rgba(243,244,238,.65);}
-  .price-row b{font-family:'Space Mono',monospace; font-size:15px; color:#fff;}
-  .price-row-trial span{color:rgba(243,244,238,.9); font-weight:600;}
-  .price-row-trial b{color:var(--yellow);}
+  .price-row span{color:var(--ink-soft);}
+  .price-row b{font-family:'Space Mono',monospace; font-size:15px; color:var(--ink);}
+  .price-row-trial span{color:var(--ink); font-weight:700;}
+  .price-row-trial b{color:var(--flip);}
   .class-card .btn{width:100%; justify-content:center;}
-  .class-note{font-size:11px; color:rgba(243,244,238,.55); margin:12px 0 0; text-align:center;}
+  .class-note{font-size:11.5px; color:var(--ink-soft); margin:12px 0 0; text-align:center;}
 
   .consent-note{
     margin-top:26px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-    background:linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035));
-    border:1px solid rgba(255,201,60,0.22);
+    background:var(--paper-card);
+    border:2.5px solid var(--ink);
     border-radius:var(--r-card); padding:18px;
+    box-shadow:var(--pop-sm);
   }
   .consent-icon{
     width:46px; height:46px; flex-shrink:0; border-radius:16px;
     display:flex; align-items:center; justify-content:center;
-    background:rgba(255,201,60,0.14); color:var(--yellow);
+    background:var(--yellow-tint); color:var(--yellow-ink);
   }
   .consent-icon svg{width:22px; height:22px;}
   .consent-txt{flex:1; min-width:190px;}
   .consent-txt b{
     display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-    font-size:14.5px; color:#fff; margin-bottom:4px;
+    font-size:14.5px; color:var(--ink); margin-bottom:4px;
   }
   .consent-tag{
     font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.04em;
-    color:var(--yellow); background:rgba(255,201,60,0.14);
+    color:var(--yellow-ink); background:var(--yellow-tint);
     padding:3px 8px; border-radius:99px;
   }
-  .consent-txt > span{font-size:12.5px; line-height:1.5; color:rgba(243,244,238,.55);}
+  .consent-txt > span{font-size:12.5px; line-height:1.5; color:var(--ink-soft);}
   .consent-btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     width:100%; padding:11px 18px; border-radius:99px;
-    font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap;
-    color:var(--yellow); border:1.5px solid rgba(255,201,60,0.45); transition:.15s;
+    font-size:13px; font-weight:800; text-decoration:none; white-space:nowrap;
+    color:var(--ink); background:var(--paper-card);
+    border:2.5px solid var(--ink); box-shadow:var(--pop-sm); transition:.15s;
   }
   .consent-btn svg{width:16px; height:16px;}
-  .consent-btn:hover{background:var(--yellow); border-color:var(--yellow); color:var(--ink);}
+  .consent-btn:hover{background:var(--yellow); border-color:var(--ink); color:var(--ink);}
 
   /* ===================== LOCATIONS ===================== */
   .locations{background:var(--paper);}
   .loc-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:28px;}
   .loc-card{
-    background:var(--paper-card); border:1px solid var(--line); border-radius:var(--r-card);
+    background:var(--paper-card); border:3px solid var(--ink); border-radius:var(--r-card);
     overflow:hidden;
-    box-shadow:var(--shadow);
+    box-shadow:var(--pop);
   }
   .loc-map{width:100%; aspect-ratio:16/9; background:var(--line); position:relative;}
   .loc-map iframe{width:100%; height:100%; border:0; display:block;}
@@ -405,11 +444,11 @@
   .loc-card .map-consent p{font-size:12.5px; line-height:1.5; color:var(--ink-soft); margin:0; max-width:36ch;}
   .loc-card .map-consent p a{font-size:inherit; font-weight:600; color:var(--ink-soft); text-decoration:underline;}
   .map-consent-btn{
-    font-family:inherit; font-size:13.5px; font-weight:700; color:#fff;
-    background:var(--ink); border:0; border-radius:99px; padding:10px 22px;
-    margin-top:3px; cursor:pointer; transition:background .2s ease;
+    font-family:inherit; font-size:13.5px; font-weight:800; color:#fff;
+    background:var(--flip); border:2.5px solid var(--ink); border-radius:99px; padding:10px 22px;
+    margin-top:3px; cursor:pointer; box-shadow:var(--pop-sm); transition:background .2s ease;
   }
-  .map-consent-btn:hover{background:var(--flip);}
+  .map-consent-btn:hover{background:var(--flip-deep);}
   .loc-card .map-consent-alt{font-size:12px; font-weight:600; color:var(--ink-soft);}
   .loc-card-body{padding:26px;}
   .loc-card svg{width:26px; height:26px; margin-bottom:14px;}
@@ -434,8 +473,8 @@
   .cta-band p{font-size:15px; color:var(--ink-soft); margin:0 0 26px;}
   .contact-form{
     max-width:480px; margin:36px auto 0; text-align:left;
-    background:var(--paper-card); border:1px solid var(--line);
-    border-radius:var(--r-card); padding:28px; box-shadow:var(--shadow);
+    background:var(--paper-card); border:3px solid var(--ink);
+    border-radius:var(--r-card); padding:28px; box-shadow:var(--pop);
   }
   .form-row{margin-bottom:16px;}
   .form-row label{
@@ -443,7 +482,7 @@
     text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft);
   }
   .form-row input, .form-row textarea{
-    width:100%; padding:12px 16px; border-radius:var(--r-field); border:1.5px solid var(--line);
+    width:100%; padding:12px 16px; border-radius:var(--r-field); border:2px solid rgba(43,34,80,0.22);
     font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink);
     background:var(--paper); resize:vertical; transition:.15s;
   }
@@ -461,7 +500,7 @@
   .form-submit{width:100%; justify-content:center;}
   .form-fallback{
     margin-top:16px; padding:16px; border-radius:18px;
-    background:var(--flip-tint); border:1px solid var(--line);
+    background:var(--flip-tint); border:2px solid var(--ink);
   }
   .form-fallback p{font-size:13px; line-height:1.6; color:var(--ink); margin:0 0 8px;}
   .form-fallback a{color:var(--flip); font-weight:700; text-decoration:none;}
@@ -476,18 +515,18 @@
   }
   .legal-modal.open{display:flex;}
   .legal-modal-backdrop{
-    position:absolute; inset:0; background:rgba(23,33,59,0.55);
+    position:absolute; inset:0; background:rgba(43,34,80,0.55);
   }
   .legal-modal-panel{
-    position:relative; background:var(--paper-card); border-radius:26px;
+    position:relative; background:var(--paper-card); border-radius:26px; border:3px solid var(--ink);
     max-width:600px; width:100%; max-height:82vh; overflow-y:auto;
     padding:32px 26px 36px; box-shadow:0 30px 80px rgba(0,0,0,.4);
   }
   .legal-modal-panel h2{font-size:1.6rem;}
   .legal-close{
     position:absolute; top:14px; right:14px; width:34px; height:34px;
-    border-radius:50%; border:1px solid var(--line); background:var(--paper);
-    font-size:15px; color:var(--ink); display:flex; align-items:center; justify-content:center;
+    border-radius:50%; border:2px solid var(--ink); background:var(--paper);
+    font-size:15px; font-weight:700; color:var(--ink); display:flex; align-items:center; justify-content:center;
   }
   .legal-close:hover{background:var(--ink); color:#fff;}
   .legal-body{margin-top:24px;}
@@ -521,7 +560,7 @@
 
   /* ===================== FOOTER ===================== */
   footer{
-    background:var(--ink); color:rgba(243,244,238,.7); padding:32px 20px; text-align:center;
+    background:var(--ink); color:rgba(255,251,242,.72); padding:32px 20px; text-align:center;
     border-radius:var(--r-band) var(--r-band) 0 0;
   }
   footer .logo b{color:#fff;}
@@ -530,9 +569,9 @@
   footer .logo span{color:var(--yellow);}
   footer .logo-icon{height:32px;}
   footer .foot-links{display:flex; gap:18px; justify-content:center; margin:18px 0; flex-wrap:wrap;}
-  footer .foot-links a{font-size:13px; text-decoration:none; color:rgba(243,244,238,.7);}
+  footer .foot-links a{font-size:13px; text-decoration:none; color:rgba(255,251,242,.72);}
   footer .foot-links a:hover{color:#fff;}
-  footer .copy{font-size:12px; color:rgba(243,244,238,.55); margin-top:10px;}
+  footer .copy{font-size:12px; color:rgba(255,251,242,.58); margin-top:10px;}
 
   /* ===================== FAQ ===================== */
   /* Aufklappbare Fragen ohne JavaScript (<details>). Direkt unter den Standorten,
@@ -540,17 +579,17 @@
   .faq{padding-top:0;}
   .faq-list{max-width:760px; display:flex; flex-direction:column; gap:10px;}
   .faq-item{
-    background:var(--paper-card); border:1px solid var(--line);
-    border-radius:18px; box-shadow:var(--shadow);
+    background:var(--paper-card); border:2.5px solid var(--ink);
+    border-radius:20px; box-shadow:var(--pop-sm);
   }
   .faq-item summary{
     list-style:none; cursor:pointer; padding:18px 22px;
     display:flex; align-items:center; justify-content:space-between; gap:16px;
-    font-weight:700; font-size:15px; line-height:1.4;
+    font-weight:800; font-size:15px; line-height:1.4;
   }
   .faq-item summary::-webkit-details-marker{display:none;}
   .faq-item summary::after{
-    content:"+"; flex-shrink:0; font-size:22px; font-weight:500; line-height:1;
+    content:"+"; flex-shrink:0; font-size:24px; font-weight:700; line-height:1;
     color:var(--flip); transition:transform .2s ease;
   }
   .faq-item[open] summary::after{transform:rotate(45deg);}
@@ -572,7 +611,7 @@
     padding:12px 18px 12px 14px; border-radius:99px;
     background:#0F7B3F; color:#fff; text-decoration:none;
     font-weight:700; font-size:14px;
-    box-shadow:0 6px 20px rgba(15,123,63,0.35), 0 2px 6px rgba(23,33,59,0.15);
+    box-shadow:0 6px 20px rgba(15,123,63,0.35), 0 2px 6px rgba(43,34,80,0.15);
     transition:background .15s, transform .15s;
   }
   .wa-float:hover{background:#0B6331; transform:translateY(-2px);}
@@ -627,6 +666,7 @@
     .hero{text-align:center;}
     .hero-inner{max-width:680px; margin:0 auto;}
     .cta-row{justify-content:center;}
+    .hero-figs{justify-content:center;}
   }
   @container site (min-width: 780px){
     .hero-sub{font-size:1.25rem;}
@@ -1029,15 +1069,20 @@
         <!-- ===== HERO ===== -->
         <header class="hero">
           <div class="hero-inner">
-            <div class="pill pill-offer reveal"><span class="dot"></span> Erstes Training kostenlos</div>
+            <div class="pill pill-offer reveal"><span class="dot"></span> Hey! Dein erstes Training ist kostenlos</div>
             <p class="eyebrow reveal">Akrobatik · Teltow &amp; Berlin</p>
             <h1 class="reveal">Kopfüber<br><em>wachsen.</em></h1>
-            <p class="hero-sub reveal">Akrobatik Kurse und Personal Training für Kinder &amp; Jugendliche.</p>
+            <p class="hero-sub reveal">Rad, Handstand, Flick-Flack — bei uns lernst du Schritt für Schritt, was du dir zutraust. Für Kinder &amp; Jugendliche in Teltow &amp; Berlin.</p>
             <div class="cta-row reveal">
-              <a class="btn btn-primary" href="#kontakt">Probetraining anfragen</a>
-              <a class="btn btn-ghost" href="#kurse">Kurse &amp; Zeiten ansehen</a>
+              <a class="btn btn-primary" href="#kontakt">Ich will mitmachen!</a>
+              <a class="btn btn-ghost" href="#kurse">Kurse, Zeiten &amp; Preise</a>
             </div>
             <p class="trust-line reveal">Unverbindlich ausprobieren · Für Anfänger &amp; Fortgeschrittene</p>
+            <div class="hero-figs reveal" aria-hidden="true">
+              <svg viewBox="0 0 46 56" fill="none" stroke="#D62B63" stroke-width="3.4" stroke-linecap="round"><circle cx="23" cy="9" r="6.5"/><path d="M23 15.5v15M23 22l-11-5M23 22l11-5M23 30.5l-7.5 17M23 30.5l7.5 17"/></svg>
+              <svg viewBox="0 0 46 56" fill="none" stroke="#14857A" stroke-width="3.4" stroke-linecap="round"><circle cx="23" cy="47" r="6.5"/><path d="M23 40.5v-16M23 32l-11 5M23 32l11 5M23 24.5l-8-16M23 24.5l8-16"/></svg>
+              <svg viewBox="0 0 46 56" fill="none" stroke="#FFB300" stroke-width="3.4" stroke-linecap="round"><path d="M9 48C9 18 37 18 37 48"/><circle cx="14.5" cy="36" r="5.5"/><path d="M9 48H6M37 48h3"/></svg>
+            </div>
           </div>
         </header>
 
@@ -1110,14 +1155,14 @@
                   <span class="tag tag-teltow">Teltow</span>
                 </div>
               </div>
-              <p class="class-desc">Das Training ist spielerisch aufgebaut und vermittelt altersgerecht erste akrobatische Grundlagen. Durch abwechslungsreiche Übungen, kleine Spiele und kreative Bewegungsaufgaben verbessern die Kinder ganz nebenbei Kraft, Koordination und Körpergefühl – immer mit Spaß, Sicherheit und viel Freude an Bewegung.</p>
+              <p class="class-desc">Hier lernst du deine ersten akrobatischen Elemente — mit Spielen, Musik und ganz viel Matte. Nebenbei werden Kraft, Koordination und Körpergefühl besser, ohne dass es sich nach Üben anfühlt.</p>
               <div class="price-table">
                 <div class="price-row price-row-trial"><span>Probetraining</span><b>kostenlos</b></div>
                 <div class="price-row"><span>Pro Training</span><b>15,00 €</b></div>
                 <div class="price-row"><span>5er-Karte</span><b>70,00 €</b></div>
                 <div class="price-row"><span>10er-Karte</span><b>130,00 €</b></div>
               </div>
-              <a class="btn btn-primary" href="#kontakt" data-kurs="Bambini Class">Probetraining anfragen</a>
+              <a class="btn btn-primary" href="#kontakt" data-kurs="Bambini Class">Kostenlos ausprobieren</a>
               <p class="class-note">Einverständniserklärung beim ersten Training mitbringen *</p>
             </div>
 
@@ -1133,14 +1178,14 @@
                   <span class="tag tag-berlin">Berlin</span>
                 </div>
               </div>
-              <p class="class-desc">Das Training ist strukturiert aufgebaut und fördert gezielt Kraft, Koordination und Technik. Der Schwerpunkt liegt auf dem Erlernen turnerischer Elemente wie Bogengang, Flick-Flack und Salto – angepasst an das individuelle Können der Teilnehmenden.</p>
+              <p class="class-desc">Bogengang, Flick-Flack, Salto. Wir bauen Schritt für Schritt auf und immer mit Sicherung — angepasst an das, was du schon kannst.</p>
               <div class="price-table">
                 <div class="price-row price-row-trial"><span>Probetraining</span><b>kostenlos</b></div>
                 <div class="price-row"><span>Pro Training</span><b>16,00 €</b></div>
                 <div class="price-row"><span>5er-Karte</span><b>75,00 €</b></div>
                 <div class="price-row"><span>10er-Karte</span><b>140,00 €</b></div>
               </div>
-              <a class="btn btn-primary" href="#kontakt" data-kurs="Junior Class">Probetraining anfragen</a>
+              <a class="btn btn-primary" href="#kontakt" data-kurs="Junior Class">Kostenlos ausprobieren</a>
               <p class="class-note">Einverständniserklärung beim ersten Training mitbringen *</p>
             </div>
           </div>
@@ -1180,7 +1225,7 @@
                   <span class="row-time">Termin nach Absprache</span>
                 </div>
               </div>
-              <p class="class-desc">Im Personal Training stehst du im Mittelpunkt. Gemeinsam arbeiten wir gezielt an deinen persönlichen Zielen und passen das Training individuell an dein Können und Lerntempo an — egal ob Bogengang, Flick-Flack, Salto oder andere akrobatische Elemente.</p>
+              <p class="class-desc">Ein Ziel, eine Stunde, volle Aufmerksamkeit. Gut, wenn du an einem Trick festhängst oder schneller vorankommen willst — egal ob Bogengang, Flick-Flack oder Salto.</p>
               <div class="price-table">
                 <div class="price-row"><span>Pro Einheit</span><b>90,00 €</b></div>
                 <p class="class-desc" style="margin:14px 0 0;"><b>Absage &amp; Ausfallhonorar:</b> Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet (45,00&nbsp;€).</p>
