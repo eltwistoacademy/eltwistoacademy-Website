@@ -417,6 +417,32 @@
   .consent-btn svg{width:16px; height:16px;}
   .consent-btn:hover{background:var(--yellow); border-color:var(--ink); color:var(--ink);}
 
+  /* ===================== ERSTES TRAINING ===================== */
+  /* Vier Schritte gegen das Lampenfieber vorm ersten Mal. Die Angaben
+     stammen wortgleich aus der FAQ — beides zusammen pflegen. */
+  .firsttime{background:var(--teal-tint); border-radius:var(--r-band); margin-top:14px;}
+  .step-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:28px;}
+  .step{
+    background:var(--paper-card); border:3px solid var(--ink);
+    border-radius:var(--r-card); padding:24px 22px 22px; box-shadow:var(--pop);
+  }
+  .step-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:42px; height:42px; border-radius:50%; margin-bottom:14px;
+    border:2.5px solid var(--ink); box-shadow:var(--pop-sm);
+    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:19px;
+  }
+  .step:nth-child(1) .step-num{background:var(--flip); color:#fff;}
+  .step:nth-child(2) .step-num{background:var(--yellow); color:#4A3300;}
+  .step:nth-child(3) .step-num{background:var(--teal); color:#fff;}
+  .step:nth-child(4) .step-num{background:var(--ink); color:#fff;}
+  .step h3{font-family:'Bricolage Grotesque',sans-serif; font-size:1.15rem; margin:0 0 8px;}
+  .step p{font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;}
+  .step p a{color:var(--flip); font-weight:700; text-decoration:underline;}
+  .firsttime-note{
+    margin:26px 0 0; font-size:14px; font-weight:700; color:var(--ink);
+  }
+
   /* ===================== LOCATIONS ===================== */
   .locations{background:var(--paper);}
   .loc-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:28px;}
@@ -658,11 +684,12 @@
     .class-card{display:grid; grid-template-rows:subgrid; grid-row:span 6; row-gap:0;}
     /* Auf breiten Screens wirken 32px Radius an einem 1240px breiten Band kaum,
        deshalb hier deutlich runder. */
-    .courses-intro, .schedule, .single, .cta-band, footer{--r-band:48px;}
+    .courses-intro, .schedule, .single, .firsttime, .cta-band, footer{--r-band:48px;}
     #kurse{padding-bottom:44px;}
     .single{padding-top:44px;}
     .consent-btn{width:auto;}
     .loc-grid{grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));}
+    .step-grid{grid-template-columns:repeat(2, 1fr);}
     .hero{text-align:center;}
     .hero-inner{max-width:680px; margin:0 auto;}
     .cta-row{justify-content:center;}
@@ -670,6 +697,11 @@
   }
   @container site (min-width: 780px){
     .hero-sub{font-size:1.25rem;}
+  }
+  @container site (min-width: 1120px){
+    /* Erst hier ist Platz fuer alle vier Schritte in einer Reihe — darunter
+       stuenden sonst drei oben und einer allein darunter. */
+    .step-grid{grid-template-columns:repeat(4, 1fr);}
   }
   @container site (min-width: 1040px){
     .hero{padding:96px 64px 52px;}
@@ -1059,6 +1091,7 @@
           <a href="#top">Startseite</a>
           <a href="#kurse">Kurse</a>
           <a href="#personal-training">Personal Training</a>
+          <a href="#erstes-training">Dein erstes Training</a>
           <a href="#standorte">Standorte</a>
           <a class="sub" href="#teltow">↳ Teltow</a>
           <a class="sub" href="#berlin">↳ Berlin</a>
@@ -1234,6 +1267,40 @@
               <p class="class-note">Das kostenlose Probetraining gilt für die Gruppenkurse.</p>
             </div>
           </div>
+        </section>
+
+        <!-- ===== ERSTES TRAINING ===== -->
+        <section class="firsttime" id="erstes-training">
+          <div class="section-head">
+            <p class="eyebrow reveal">Dein erstes Mal</p>
+            <h2 class="reveal">So läuft dein erstes Training.</h2>
+            <p class="schedule-sub reveal">Damit du vorher weißt, was auf dich zukommt — in vier Schritten.</p>
+          </div>
+
+          <div class="step-grid">
+            <div class="step reveal">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Du meldest dich</h3>
+              <p>Über das <a href="#kontakt">Kontaktformular</a>, per WhatsApp oder telefonisch. Ich melde mich mit einem Termin, der passt.</p>
+            </div>
+            <div class="step reveal">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>Du packst wenig ein</h3>
+              <p>Bequeme Sportkleidung und etwas zu trinken. Lange Haare zusammenbinden, Schmuck bleibt zu Hause. Dazu die <a href="assets/einverstaendniserklaerung.pdf" target="_blank" rel="noopener">Einverständniserklärung</a>.</p>
+            </div>
+            <div class="step reveal">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Du machst ganz normal mit</h3>
+              <p>Aufwärmen, Übungen, ausprobieren — mittendrin statt daneben. Deine Eltern schauen durch die Glastür zu.</p>
+            </div>
+            <div class="step reveal">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3>Ihr entscheidet in Ruhe</h3>
+              <p>Danach besprecht ihr zu Hause, ob es weitergehen soll. Das erste Training kostet nichts und verpflichtet zu nichts.</p>
+            </div>
+          </div>
+
+          <p class="firsttime-note reveal">Noch eine Frage offen? <a href="#faq" style="color:var(--flip);">Schau in die häufigen Fragen</a> oder schreib mir einfach.</p>
         </section>
 
         <!-- ===== LOCATIONS ===== -->
