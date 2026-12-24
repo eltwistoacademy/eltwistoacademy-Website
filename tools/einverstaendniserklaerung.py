@@ -207,7 +207,7 @@ def bauen():
     ]))
     s.append(Paragraph(
         "&bull;&nbsp; auf der Website www.eltwistoacademy.de<br/>"
-        "&bull;&nbsp; auf den Social-Media-Kanälen der eltwistoacademy, zum Beispiel Instagram<br/>"
+        "&bull;&nbsp; auf den Social-Media-Kanälen von eltwisto, zum Beispiel Instagram<br/>"
         "&bull;&nbsp; in gedruckten Werbematerialien wie Flyern und Plakaten", fliess))
     s.append(Paragraph(
         "Die Aufnahmen werden nicht an Dritte für deren eigene Zwecke weitergegeben und nicht verkauft. "
