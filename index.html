@@ -313,6 +313,41 @@
     box-shadow:var(--pop-sm);
   }
 
+  /* ===================== SKILLS ===================== */
+  /* Was man konkret lernt, in der Reihenfolge, in der es aufeinander
+     aufbaut. Helle Sektion zwischen zwei Baendern, damit nicht drei
+     farbige Flaechen aufeinanderfolgen. */
+  .skills{background:var(--paper);}
+  .skill-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px;}
+  /* flex-grow laesst die Karten jede Zeile ausfuellen — so entsteht keine
+     halbleere letzte Reihe, egal wie viele pro Zeile passen. */
+  .skill{
+    flex:1 1 150px; background:var(--paper-card);
+    border:2.5px solid var(--ink); border-radius:20px;
+    padding:18px 16px; box-shadow:var(--pop-sm);
+    transition:transform .15s ease;
+  }
+  .skill:hover{transform:translateY(-3px) rotate(-1.2deg);}
+  .skill-ic{
+    width:54px; height:54px; border-radius:16px; margin-bottom:12px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--ink);
+  }
+  /* 32px, weil die Figuren darunter zu kleinteilig werden — gestrichelte
+     Linien verschwinden dann ganz. */
+  .skill-ic svg{width:32px; height:32px;}
+  .skill-n{
+    display:block; font-family:'Space Mono',monospace; font-size:10.5px;
+    font-weight:700; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:2px;
+  }
+  .skill b{display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:1.02rem;}
+  .skill .d{display:block; font-size:12.5px; line-height:1.5; color:var(--ink-soft); margin-top:5px;}
+  .skills-note{margin:24px 0 0; font-size:14px; font-weight:700; color:var(--ink);}
+  @media (prefers-reduced-motion: reduce){
+    .skill{transition:none;}
+    .skill:hover{transform:none;}
+  }
+
   /* ===================== SCHEDULE (helles Band) ===================== */
   /* Kurse und Personal Training sind zwei Sektionen, sollen aber als ein rundes
      Band wirken: oben rundet die Kurs-Sektion, unten das Personal Training.
@@ -1165,6 +1200,64 @@
             <div class="value-chip reveal"><span>Teamgeist</span></div>
             <div class="value-chip reveal"><span>Spaß</span></div>
           </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section class="skills" id="skills">
+          <div class="section-head">
+            <p class="eyebrow reveal">Das lernst du</p>
+            <h2 class="reveal">Vom ersten Rad bis zum Salto.</h2>
+            <p class="schedule-sub reveal">In dieser Reihenfolge bauen wir auf — jedes Element braucht das davor.</p>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill reveal">
+              <span class="skill-ic" style="background:var(--flip-tint); color:var(--flip);" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.4" r="2.2"/><path d="M12 6.6v5.2M12 9.2L6.5 6.4M12 9.2L17.5 6.4M12 11.8l-4.5 6.4M12 11.8l4.5 6.4"/></svg>
+              </span>
+              <span class="skill-n">01</span>
+              <b>Rad</b>
+              <span class="d">Der Einstieg. Seitwärts über die Hände, Beine gestreckt.</span>
+            </div>
+
+            <div class="skill reveal">
+              <span class="skill-ic" style="background:var(--teal-tint); color:var(--teal-ink);" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="19.6" r="2.2"/><path d="M12 17.4v-5.4M12 14.4L6.5 17.2M12 14.4L17.5 17.2M12 12l-4.5-6.4M12 12l4.5-6.4"/></svg>
+              </span>
+              <span class="skill-n">02</span>
+              <b>Handstand</b>
+              <span class="d">Erst an der Wand, dann frei. Hier kommt die Körperspannung.</span>
+            </div>
+
+            <div class="skill reveal">
+              <span class="skill-ic" style="background:var(--yellow-tint); color:var(--yellow-ink);" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19C4 7.5 20 7.5 20 19"/><circle cx="7.4" cy="14.6" r="2.2"/><path d="M2.6 19h1.4M20 19h1.4"/></svg>
+              </span>
+              <span class="skill-n">03</span>
+              <b>Bogengang</b>
+              <span class="d">Vorwärts und rückwärts. Braucht vor allem Beweglichkeit.</span>
+            </div>
+
+            <div class="skill reveal">
+              <span class="skill-ic" style="background:var(--lilac); color:var(--ink);" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19C2.8 11.5 8.4 11.5 9.2 19"/><path d="M12.4 19C13.6 7.5 21.4 7.5 22.6 19"/></svg>
+              </span>
+              <span class="skill-n">04</span>
+              <b>Flick-Flack</b>
+              <span class="d">Rückwärts über die Hände. Lernst du mit Sicherung, nie allein.</span>
+            </div>
+
+            <div class="skill reveal">
+              <span class="skill-ic" style="background:var(--flip-tint); color:var(--flip);" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2"/><path d="M17.4 2.8v4.2h-4.2"/><circle cx="12" cy="12" r="2.6"/></svg>
+              </span>
+              <span class="skill-n">05</span>
+              <b>Salto</b>
+              <span class="d">Das Ziel, auf das alles davor einzahlt. Kommt zuletzt.</span>
+            </div>
+          </div>
+
+          <p class="skills-note reveal">Keiner fängt oben an — und niemand muss alles davon wollen. <a href="#kurse" style="color:var(--flip);">Schau dir die Kurse an</a>.</p>
         </section>
 
         <!-- ===== SCHEDULE & PRICING ===== -->
