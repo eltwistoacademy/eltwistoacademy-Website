@@ -1,0 +1,51 @@
+TRAININGSCLIPS FUER DIE SKILL-REIHE
+===================================
+
+Hier kommen die kurzen Clips rein, die in der Reihe "Vom ersten Rad bis
+zum Salto" laufen. Sie laufen stumm, in Schleife und starten erst, wenn
+die Karte beim Scrollen in Sichtweite kommt.
+
+
+SO SCHALTEST DU EINEN CLIP FREI
+-------------------------------
+
+1. Datei hier ablegen, zum Beispiel:  rad.mp4
+2. In index.html die Liste TRAININGSCLIPS suchen (im Skript ganz unten)
+   und den Dateinamen statt null eintragen:
+
+       'rad':         'rad.mp4',
+       'handstand':   null,
+       ...
+
+Fertig. Du kannst auch nur einen einzigen Clip eintragen, die anderen
+Karten behalten dann ihr Symbol. Stimmt ein Dateiname nicht, faellt die
+Karte von selbst auf ihr Symbol zurueck - kaputt geht nichts.
+
+
+WIE DIE DATEIEN AUSSEHEN SOLLTEN
+--------------------------------
+
+Format    MP4 (H.264). Das versteht jedes Geraet.
+Ton       keiner. Die Tonspur bitte ganz entfernen, nicht nur leise
+          drehen - das spart Platz und die Clips laufen ohnehin stumm.
+Laenge    5 bis 8 Sekunden. Eine saubere Wiederholung reicht.
+Format    hochkant, Seitenverhaeltnis 4:5 (zum Beispiel 720 x 900).
+          Andere Verhaeltnisse funktionieren auch, werden aber
+          beschnitten.
+Groesse   moeglichst unter 1,5 MB pro Clip. Die Seite liegt auf GitHub
+          Pages, grosse Dateien machen sie auf dem Handy langsam.
+Name      klein geschrieben, ohne Umlaute und ohne Leerzeichen.
+
+
+WICHTIG: KINDER IM BILD
+-----------------------
+
+Sobald ein Kind erkennbar ist, brauchst du dafuer die schriftliche
+Einwilligung der Eltern - die Einwilligung fuer die Teilnahme am
+Training deckt das nicht automatisch mit ab. Pruefe, ob deine
+Einverstaendniserklaerung einen Punkt zu Foto- und Videoaufnahmen hat;
+wenn nicht, gehoert einer rein.
+
+Am einfachsten ist es, wenn man niemanden erkennt: von hinten, aus
+groesserer Entfernung, nur Haende und Fuesse, oder du selbst in den
+Clips. Dann stellt sich die Frage gar nicht erst.

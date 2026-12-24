@@ -343,6 +343,23 @@
   .skill b{display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:1.02rem;}
   .skill .d{display:block; font-size:12.5px; line-height:1.5; color:var(--ink-soft); margin-top:5px;}
   .skills-note{margin:24px 0 0; font-size:14px; font-weight:700; color:var(--ink);}
+  /* Optionaler Trainingsclip oben in der Karte: laeuft stumm in Schleife und
+     wird erst geladen, wenn die Karte in Sichtweite kommt. Solange in
+     TRAININGSCLIPS nichts eingetragen ist, greift nichts hiervon. Die
+     negativen Raender heben die Polsterung der Karte auf, damit der Clip
+     bis an die Kontur laeuft. */
+  .skill-clip{
+    aspect-ratio:4/5; overflow:hidden; background:var(--lilac);
+    margin:-18px -16px 14px; border-bottom:2.5px solid var(--ink);
+    border-radius:17px 17px 0 0;
+  }
+  .skill-clip video{width:100%; height:100%; object-fit:cover; display:block;}
+  .skill.has-clip .skill-ic{display:none;}
+  /* Ohne Clips stehen alle Karten gleich hoch — das ist ruhiger. Sobald aber
+     eine Karte einen Clip hat und eine andere nicht, wuerde die Karte ohne
+     Clip auf dieselbe Hoehe gezogen und stuende halb leer da. Dann richten
+     sich die Karten lieber nach ihrem eigenen Inhalt. */
+  .skill-row.mit-clip{align-items:flex-start;}
   @media (prefers-reduced-motion: reduce){
     .skill{transition:none;}
     .skill:hover{transform:none;}
@@ -1211,7 +1228,7 @@
           </div>
 
           <div class="skill-row">
-            <div class="skill reveal">
+            <div class="skill reveal" data-skill="rad">
               <span class="skill-ic" style="background:var(--flip-tint); color:var(--flip);" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.4" r="2.2"/><path d="M12 6.6v5.2M12 9.2L6.5 6.4M12 9.2L17.5 6.4M12 11.8l-4.5 6.4M12 11.8l4.5 6.4"/></svg>
               </span>
@@ -1220,7 +1237,7 @@
               <span class="d">Der Einstieg. Seitwärts über die Hände, Beine gestreckt.</span>
             </div>
 
-            <div class="skill reveal">
+            <div class="skill reveal" data-skill="handstand">
               <span class="skill-ic" style="background:var(--teal-tint); color:var(--teal-ink);" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="19.6" r="2.2"/><path d="M12 17.4v-5.4M12 14.4L6.5 17.2M12 14.4L17.5 17.2M12 12l-4.5-6.4M12 12l4.5-6.4"/></svg>
               </span>
@@ -1229,7 +1246,7 @@
               <span class="d">Erst an der Wand, dann frei. Hier kommt die Körperspannung.</span>
             </div>
 
-            <div class="skill reveal">
+            <div class="skill reveal" data-skill="bogengang">
               <span class="skill-ic" style="background:var(--yellow-tint); color:var(--yellow-ink);" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19C4 7.5 20 7.5 20 19"/><circle cx="7.4" cy="14.6" r="2.2"/><path d="M2.6 19h1.4M20 19h1.4"/></svg>
               </span>
@@ -1238,7 +1255,7 @@
               <span class="d">Vorwärts und rückwärts. Braucht vor allem Beweglichkeit.</span>
             </div>
 
-            <div class="skill reveal">
+            <div class="skill reveal" data-skill="flick-flack">
               <span class="skill-ic" style="background:var(--lilac); color:var(--ink);" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19C2.8 11.5 8.4 11.5 9.2 19"/><path d="M12.4 19C13.6 7.5 21.4 7.5 22.6 19"/></svg>
               </span>
@@ -1247,7 +1264,7 @@
               <span class="d">Rückwärts über die Hände. Lernst du mit Sicherung, nie allein.</span>
             </div>
 
-            <div class="skill reveal">
+            <div class="skill reveal" data-skill="salto">
               <span class="skill-ic" style="background:var(--flip-tint); color:var(--flip);" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2"/><path d="M17.4 2.8v4.2h-4.2"/><circle cx="12" cy="12" r="2.6"/></svg>
               </span>
@@ -1668,6 +1685,85 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ===================== Trainingsclips =====================
+     Kurze stumme Clips in der Skill-Reihe. Solange hier nichts eingetragen
+     ist, sehen die Karten genau so aus wie jetzt — es wird dann auch nichts
+     geladen.
+
+     So kommt ein Clip rein:
+       1. Datei nach assets/videos/ legen (Vorgaben: assets/videos/LIESMICH.txt).
+       2. Unten beim passenden Element den Dateinamen statt null eintragen.
+     Mehr ist nicht noetig. Fehlt eine Datei oder stimmt der Name nicht,
+     zeigt die Karte von selbst wieder ihr Symbol. */
+  const TRAININGSCLIPS = {
+    'rad':         null,   // z. B. 'rad.mp4'
+    'handstand':   null,
+    'bogengang':   null,
+    'flick-flack': null,
+    'salto':       null
+  };
+
+  function clipsEinsetzen(){
+    const karten = document.querySelectorAll('.skill[data-skill]');
+    if(!karten.length) return;
+    // Wer Bewegung abgestellt hat, bekommt den Clip mit Bedienleiste statt
+    // automatisch laufend.
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const sichtbar = new IntersectionObserver((eintraege)=>{
+      eintraege.forEach(e=>{
+        const v = e.target;
+        if(e.isIntersecting){
+          if(!v.src && v.dataset.src) v.src = v.dataset.src;
+          if(!ruhig) v.play().catch(()=>{});
+        }else if(!v.paused){
+          v.pause();
+        }
+      });
+    }, {threshold:0.25});
+
+    karten.forEach(karte=>{
+      const datei = TRAININGSCLIPS[karte.dataset.skill];
+      if(!datei) return;
+
+      const box = document.createElement('div');
+      box.className = 'skill-clip';
+
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true;
+      // Attribute zusaetzlich setzen: iOS verlangt sie im Markup, sonst
+      // oeffnet sich der Vollbildspieler.
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.preload = ruhig ? 'metadata' : 'none';
+      if(ruhig) v.controls = true;
+      v.dataset.src = 'assets/videos/' + datei;
+
+      v.addEventListener('error', ()=>{
+        sichtbar.unobserve(v);
+        box.remove();
+        karte.classList.remove('has-clip');
+        reiheNachfuehren();
+      });
+
+      box.appendChild(v);
+      karte.insertBefore(box, karte.firstChild);
+      karte.classList.add('has-clip');
+      sichtbar.observe(v);
+    });
+
+    reiheNachfuehren();
+  }
+
+  // Die Reihe nur dann auf Inhaltshoehe stellen, wenn wirklich ein Clip
+  // drinsteckt — auch nachtraeglich, falls einer wegfaellt.
+  function reiheNachfuehren(){
+    document.querySelectorAll('.skill-row').forEach(reihe=>{
+      reihe.classList.toggle('mit-clip', !!reihe.querySelector('.skill.has-clip'));
+    });
+  }
+
+  clipsEinsetzen();
 
   // Mobiles Menue: Panel und Backdrop zusammen schalten, Seite dahinter sperren.
   function setMenu(open){
