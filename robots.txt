@@ -1,5 +1,7 @@
-# eltwistoacademy — alles darf indexiert werden.
+# eltwistoacademy — alles darf indexiert werden,
+# ausser dem Hilfsskript, das die Einverstaendniserklaerung erzeugt.
 User-agent: *
 Allow: /
+Disallow: /tools/
 
 Sitemap: https://www.eltwistoacademy.de/sitemap.xml
