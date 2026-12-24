@@ -79,7 +79,7 @@ def kopf(canvas, doc):
                                "Einverständniserklärung · eltwistoacademy")
     canvas.setFillColor(colors.HexColor("#8A8A8A"))
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(RAND, 12 * mm, "eltwistoacademy · Marco Ranaldi · Ruhlsdorfer Straße 32, 14513 Teltow · eltwisto.marco@gmail.com")
+    canvas.drawString(RAND, 12 * mm, "eltwistoacademy · Marco Ranaldi · Wiesbadener Straße 50C, 14197 Berlin · eltwisto.marco@gmail.com")
     canvas.drawRightString(breite - RAND, 12 * mm, "Seite %d von %d" % (doc.page, SEITEN_GESAMT))
     canvas.restoreState()
 
