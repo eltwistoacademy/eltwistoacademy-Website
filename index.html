@@ -153,7 +153,10 @@
     width:100%; max-width:1240px; margin:0 auto;
     background:var(--paper);
   }
-  .site section, .site header, .site .nav, .class-card, .loc-card{ scroll-margin-top:74px; }
+  /* Ohne Band ergibt das wieder die alten 74px. */
+  .site section, .site header, .site .nav, .class-card, .loc-card{
+    scroll-margin-top:calc(var(--nav-h,59px) + var(--pausen-h,0px) + 15px);
+  }
 
   /* ===================== NAV ===================== */
   .nav{
@@ -177,6 +180,38 @@
   /* Letzter Punkt ist der Kontakt — der darf als gefuellter Knopf auffallen. */
   .nav-links a:last-child{background:var(--flip); color:#fff; border-color:var(--ink); box-shadow:2px 2px 0 var(--ink);}
   .nav-links a:last-child:hover{background:var(--flip-deep);}
+
+  /* ---- Hinweis auf Kurspausen -------------------------------------
+     Klebt unter der Nav. --nav-h setzt das Skript aus der echten
+     Nav-Hoehe; der Wert hier greift nur, wenn JS nicht laeuft. */
+  .pausen{
+    position:sticky; top:var(--nav-h,59px); z-index:39;
+    background:var(--yellow-tint);
+    border-bottom:2px solid var(--ink);
+    padding:7px 16px;
+  }
+  .pausen[hidden]{display:none;}
+  .pausen-inner{
+    display:flex; align-items:center; justify-content:flex-end;
+    flex-wrap:wrap; gap:5px 9px;
+    font-size:12.5px; line-height:1.4;
+  }
+  .pausen-label{
+    font-family:'Space Mono',monospace; font-weight:700;
+    font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    background:var(--yellow); color:var(--ink);
+    border:2px solid var(--ink); border-radius:99px;
+    padding:3px 10px; white-space:nowrap;
+  }
+  .pausen-liste{font-weight:700; color:var(--ink);}
+  .pausen-zu{
+    display:flex; align-items:center; justify-content:center;
+    width:24px; height:24px; flex-shrink:0;
+    background:none; border:0; border-radius:8px;
+    color:var(--ink); cursor:pointer;
+  }
+  .pausen-zu svg{width:14px; height:14px;}
+  .pausen-zu:hover{background:rgba(43,34,80,0.10);}
   .burger{
     display:flex; align-items:center; justify-content:center;
     width:38px; height:38px; border-radius:14px; border:1px solid var(--line);
@@ -719,6 +754,8 @@
      ============================================================ */
   @container site (min-width: 700px){
     .nav-links{display:flex;}
+    .pausen{padding:8px 20px;}
+    .pausen-inner{font-size:13px; gap:6px 10px;}
     .burger{display:none;}
     .mobile-menu, .menu-backdrop{display:none;}
     .logo-icon{height:30px;}
@@ -1134,7 +1171,7 @@
           "name": "Gibt es Ferien oder Kurspausen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website bei den Kursen an."
+            "text": "Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen."
           }
         }
       ]
@@ -1175,6 +1212,15 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
         </nav>
+        <div class="pausen" id="pausen">
+          <div class="pausen-inner">
+            <span class="pausen-label" id="pausen-label">Kurspausen</span>
+            <span class="pausen-liste" id="pausen-liste">2.–16. März 2027 · 1. Juni – 20. Juli 2027</span>
+            <button class="pausen-zu" type="button" id="pausen-zu" aria-label="Hinweis ausblenden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
         <div class="menu-backdrop" id="mbackdrop" onclick="closeMenu()"></div>
         <div class="mobile-menu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
           <div class="menu-head">
@@ -1565,7 +1611,7 @@
             </details>
             <details class="faq-item reveal">
               <summary>Gibt es Ferien oder Kurspausen?</summary>
-              <div class="faq-answer"><p>Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website bei den <a href="#kurse">Kursen</a> an.</p></div>
+              <div class="faq-answer"><p>Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen.</p><p id="faq-pausen">Aktuell geplant: 2.–16. März 2027 und 1. Juni – 20. Juli 2027. In dieser Zeit finden keine <a href="#kurse">Kurse</a> statt.</p></div>
             </details>
           </div>
         </section>
@@ -1770,6 +1816,122 @@
        2. Unten beim passenden Element den Dateinamen statt null eintragen.
      Mehr ist nicht noetig. Fehlt eine Datei oder stimmt der Name nicht,
      zeigt die Karte von selbst wieder ihr Symbol. */
+  /* ================= KURSPAUSEN =================
+     Einzige Pflegestelle: diese Liste. Daten als JJJJ-MM-TT, "bis"
+     zaehlt als letzter Tag ohne Kurs mit. Abgelaufene Eintraege
+     verschwinden von selbst, deshalb muss hier nichts aufgeraeumt
+     werden. Ist die Liste leer oder alles vorbei, faellt das Band weg.
+     Im Markup stehen die Pausen zusaetzlich ausgeschrieben, damit sie
+     auch ohne JavaScript und fuer Suchmaschinen dastehen. */
+  const KURSPAUSEN = [
+    { von: '2027-03-02', bis: '2027-03-16' },
+    { von: '2027-06-01', bis: '2027-07-20' }
+  ];
+
+  const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli',
+                  'August','September','Oktober','November','Dezember'];
+
+  // Bewusst nicht new Date('2027-03-02'): das waere UTC-Mitternacht und
+  // laege in Deutschland am Vortag.
+  function tagAus(iso){
+    const [j,m,t] = iso.split('-').map(Number);
+    return new Date(j, m - 1, t);
+  }
+  function datumText(d){
+    return d.getDate() + '. ' + MONATE[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function zeitraumText(von, bis){
+    const a = tagAus(von), b = tagAus(bis);
+    if(a.getFullYear() === b.getFullYear()){
+      if(a.getMonth() === b.getMonth()){
+        return a.getDate() + '.–' + b.getDate() + '. ' + MONATE[b.getMonth()] + ' ' + b.getFullYear();
+      }
+      return a.getDate() + '. ' + MONATE[a.getMonth()] + ' – ' + datumText(b);
+    }
+    return datumText(a) + ' – ' + datumText(b);
+  }
+
+  // Ankersprunge sollen unter Nav und Band landen, nicht dahinter.
+  function hoehenMelden(){
+    const site = document.getElementById('site');
+    if(!site) return;
+    const nav  = document.querySelector('.nav');
+    const band = document.getElementById('pausen');
+    if(nav) site.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+    const sichtbar = band && band.isConnected && !band.hidden;
+    site.style.setProperty('--pausen-h', sichtbar ? band.offsetHeight + 'px' : '0px');
+  }
+
+  function pausenAnzeigen(heute){
+    const band = document.getElementById('pausen');
+    const jetzt = heute || new Date();
+    const stichtag = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+
+    const offen = KURSPAUSEN
+      .filter(pz => tagAus(pz.bis) >= stichtag)
+      .sort((a,b) => tagAus(a.von) - tagAus(b.von));
+
+    // Der Satz in der FAQ kommt aus derselben Liste.
+    const faq = document.getElementById('faq-pausen');
+    if(faq){
+      if(offen.length){
+        faq.textContent = 'Aktuell geplant: '
+          + offen.map(pz => zeitraumText(pz.von, pz.bis)).join(' und ')
+          + '. In dieser Zeit finden keine Kurse statt.';
+        faq.hidden = false;
+      }else{
+        faq.hidden = true;
+      }
+    }
+
+    if(!band) return { sichtbar:false, grund:'kein Band' };
+    if(!offen.length){
+      band.remove(); hoehenMelden();
+      return { sichtbar:false, grund:'nichts offen', offen:0 };
+    }
+
+    const laeuft = tagAus(offen[0].von) <= stichtag;
+    const stuecke = offen.slice(0,2).map(function(pz, i){
+      return (i === 0 && laeuft) ? ('bis ' + datumText(tagAus(pz.bis)))
+                                 : zeitraumText(pz.von, pz.bis);
+    });
+    if(offen.length > 2) stuecke.push('+' + (offen.length - 2) + ' weitere');
+
+    const label = laeuft ? 'Gerade Kurspause'
+                         : (offen.length > 1 ? 'Kurspausen' : 'Kurspause');
+    document.getElementById('pausen-label').textContent = label;
+    document.getElementById('pausen-liste').textContent = stuecke.join(' · ');
+
+    // Weggeklickt gilt pro Pause: eine neue Pause zeigt sich wieder.
+    const schluessel = 'pauseWeg:' + offen[0].von;
+    let weg = false;
+    try{ weg = sessionStorage.getItem(schluessel) === '1'; }catch(e){}
+    band.hidden = weg;
+
+    const zu = document.getElementById('pausen-zu');
+    if(zu && !zu.dataset.bereit){
+      zu.dataset.bereit = '1';
+      zu.addEventListener('click', function(){
+        band.hidden = true;
+        hoehenMelden();
+        try{ sessionStorage.setItem(schluessel, '1'); }catch(e){}
+      });
+    }
+
+    hoehenMelden();
+    return { sichtbar: !weg, label: label, text: stuecke.join(' · '), offen: offen.length, laeuft: laeuft };
+  }
+
+  pausenAnzeigen();
+  if(window.ResizeObserver){
+    const beobachter = new ResizeObserver(hoehenMelden);
+    const nav = document.querySelector('.nav');
+    const band = document.getElementById('pausen');
+    if(nav) beobachter.observe(nav);
+    if(band && band.isConnected) beobachter.observe(band);
+  }
+  window.addEventListener('resize', hoehenMelden);
+
   const TRAININGSCLIPS = {
     'rad':         null,   // z. B. 'rad.mp4'
     'handstand':   null,
