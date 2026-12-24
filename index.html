@@ -3,6 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* Browser merken sich die Scrollposition und stellen sie beim erneuten
+     Oeffnen wieder her. Auf dem Handy bleibt der Tab offen, also landete
+     jemand, der zuletzt beim Kontaktformular war, beim naechsten Aufruf
+     wieder dort statt am Seitenanfang.
+
+     Muss hier oben im head stehen und nicht beim uebrigen Skript am
+     Seitenende: dort hat der Browser schon gescrollt.
+
+     Betrifft nur das Wiederherstellen. Ein Link mit Anker (#kurse,
+     #kontakt) springt weiterhin ganz normal an die richtige Stelle. */
+  try{
+    if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }catch(e){}
+</script>
 <meta name="description" content="Akrobatik-Kurse für Kinder &amp; Jugendliche in Teltow und Berlin — erstes Training kostenlos. Anfänger und Fortgeschrittene, Alter 6–16. Gruppenkurse und Personal Training.">
 
 <link rel="canonical" href="https://www.eltwistoacademy.de/">
