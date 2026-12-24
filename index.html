@@ -419,7 +419,10 @@
     display:flex; align-items:center; gap:12px;
     font-family:'Space Mono',monospace; font-size:13.5px;
   }
-  .schedule-row .day-mono{color:var(--flip); font-weight:700; width:26px; flex-shrink:0;}
+  /* min-width statt width: kurze Kuerzel (MO, MI, 1:1) bleiben auf einer
+     Linie, laengere wie ONLINE laufen sonst aus ihrer 26px-Box heraus und
+     stossen an die Zeit daneben. */
+  .schedule-row .day-mono{color:var(--flip); font-weight:700; min-width:26px; flex-shrink:0;}
   .schedule-row .row-time{flex:1; font-weight:700;}
   .class-desc{font-size:14px; line-height:1.65; color:var(--ink-soft); margin:0 0 20px;}
   .price-table{border-top:2px solid var(--ink); margin-bottom:18px;}
@@ -543,7 +546,9 @@
      weniger Luft sein als zu den hellen Nachbarsektionen. */
   #kurse{padding-bottom:30px;}
   .single{border-radius:0 0 var(--r-band) var(--r-band); margin-top:0; padding-top:30px;}
-  .single .class-grid{max-width:380px;}
+  /* Vor Ort und online stehen nebeneinander; frueher war hier nur eine Karte. */
+  .single .class-grid{max-width:none;}
+  #online-training{background:var(--paper-card);}
 
   /* ===================== CTA ===================== */
   .cta-band{background:var(--flip-tint); text-align:center; border-radius:var(--r-band);}
@@ -1020,6 +1025,35 @@
       }
     },
     {
+      "@type": "Service",
+      "@id": "https://www.eltwistoacademy.de/#online-training",
+      "name": "Online Personal Training Akrobatik",
+      "serviceType": "Online Personal Training",
+      "description": "Akrobatik-Einzeltraining per Videoanruf, 45 Minuten — Beweglichkeit, Kraft, Körperspannung und Technik. Elemente mit Sicherung wie Flick-Flack und Salto werden nur vor Ort trainiert.",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/#online-training",
+      "serviceOutput": "Akrobatiktraining per Videoanruf",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "name": "Videoanruf",
+        "serviceUrl": "https://www.eltwistoacademy.de/#online-training"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "DE"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "45.00",
+        "priceCurrency": "EUR",
+        "category": "Pro Einheit (45 Minuten)",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/#online-training"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.eltwistoacademy.de/#faq",
       "mainEntity": [
@@ -1077,6 +1111,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "In den Kursen trainiert dein Kind in einer Gruppe zu festen Wochenterminen. Im Personal Training trainieren wir eins zu eins, der Termin wird individuell abgesprochen und wir arbeiten gezielt an persönlichen Zielen wie Flick-Flack oder Salto. Das kostenlose Probetraining gilt für die Gruppenkurse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie läuft das Online Personal Training ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wir treffen uns zur vereinbarten Zeit per Videoanruf. Den Link dazu bekommst du vorher per WhatsApp oder E-Mail. Du brauchst etwa zwei mal zwei Meter freien Platz, eine Matte oder einen Teppich und ein Handy oder einen Laptop, den du so aufstellst, dass ich dich von Kopf bis Fuß sehen kann. Bei Kindern unter 14 Jahren sollte eine erwachsene Person im Raum sein. Online üben wir Beweglichkeit, Kraft, Körperspannung und Technik. Elemente, bei denen ich sichern muss — Flick-Flack und Salto — gehören ins Training vor Ort."
           }
         },
         {
@@ -1376,6 +1418,26 @@
               <a class="btn btn-primary" href="#kontakt" data-kurs="Personal Training">Personal Training anfragen</a>
               <p class="class-note">Das kostenlose Probetraining gilt für die Gruppenkurse.</p>
             </div>
+
+            <div class="class-card reveal" id="online-training">
+              <div class="class-top">
+                <h3>Online Personal Training</h3>
+                <span class="age-badge">Von zu Hause</span>
+              </div>
+              <div class="class-schedule">
+                <div class="schedule-row">
+                  <span class="day-mono">ONLINE</span>
+                  <span class="row-time">Termin nach Absprache</span>
+                </div>
+              </div>
+              <p class="class-desc">Wir treffen uns per Videoanruf. Das eignet sich für Beweglichkeit, Kraft, Körperspannung und saubere Technik — zum Beispiel Handstand an der Wand, Brücke oder Dehnprogramme. <b>Elemente, bei denen ich dich sichern muss, üben wir nur vor Ort:</b> Flick-Flack und Salto gehören nicht ins Online-Training.</p>
+              <div class="price-table">
+                <div class="price-row"><span>Pro Einheit (45 Min.)</span><b>45,00 €</b></div>
+                <p class="class-desc" style="margin:14px 0 0;"><b>Absage &amp; Ausfallhonorar:</b> Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet (22,50&nbsp;€).</p>
+              </div>
+              <a class="btn btn-primary" href="#kontakt" data-kurs="Online Personal Training">Online Training anfragen</a>
+              <p class="class-note">Du brauchst etwa 2 × 2 m Platz, eine Matte und ein Handy oder einen Laptop.</p>
+            </div>
           </div>
         </section>
 
@@ -1492,6 +1554,11 @@
               <summary>Was ist der Unterschied zwischen Kurs und Personal Training?</summary>
               <div class="faq-answer"><p>In den Kursen trainiert dein Kind in einer Gruppe zu festen Wochenterminen. Im <a href="#personal-training">Personal Training</a> trainieren wir eins zu eins, der Termin wird individuell abgesprochen und wir arbeiten gezielt an persönlichen Zielen wie Flick-Flack oder Salto. Das kostenlose Probetraining gilt für die Gruppenkurse.</p></div>
             </details>
+            <details class="faq-item reveal">
+              <summary>Wie läuft das Online Personal Training ab?</summary>
+              <div class="faq-answer"><p>Wir treffen uns zur vereinbarten Zeit per Videoanruf. Den Link dazu bekommst du vorher per WhatsApp oder E-Mail. Du brauchst etwa zwei mal zwei Meter freien Platz, eine Matte oder einen Teppich und ein Handy oder einen Laptop, den du so aufstellst, dass ich dich von Kopf bis Fuß sehen kann. Bei Kindern unter 14 Jahren sollte eine erwachsene Person im Raum sein.</p><p>Online üben wir Beweglichkeit, Kraft, Körperspannung und Technik. Elemente, bei denen ich sichern muss — Flick-Flack und Salto — gehören ins <a href="#personal-training">Training vor Ort</a>.</p></div>
+            </details>
+
             <details class="faq-item reveal">
               <summary>Was passiert, wenn ein Personal Training abgesagt werden muss?</summary>
               <div class="faq-answer"><p>Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet.</p></div>
@@ -1831,6 +1898,13 @@
   // Wer aus einer Kurskarte kommt, findet die Anfrage schon vorformuliert vor.
   // Eigenen Text des Besuchers nie ueberschreiben, eine unveraenderte Vorlage schon.
   let kursVorlage = '';
+  const EINZEL_VORLAGEN = {
+    'Personal Training':
+      'Hallo Marco, ich interessiere mich für ein Personal Training. Wann hättest du Zeit?',
+    'Online Personal Training':
+      'Hallo Marco, ich interessiere mich für ein Online Personal Training. Wann hättest du Zeit?'
+  };
+
   document.querySelectorAll('[data-kurs]').forEach(function(btn){
     btn.addEventListener('click', function(){
       const msg = document.getElementById('cf-message');
@@ -1838,10 +1912,13 @@
       const aktuell = msg.value.trim();
       if(aktuell === '' || aktuell === kursVorlage){
         const k = btn.dataset.kurs;
-        kursVorlage = (k === 'Personal Training')
-          ? 'Hallo Marco, ich interessiere mich für ein Personal Training. Wann hättest du Zeit?'
-          : 'Hallo Marco, ich interessiere mich für ein kostenloses Probetraining in der '
-            + k + '. Wann wäre das möglich?';
+        // Einzelangebote haben einen eigenen Satz; alles andere ist ein
+        // Gruppenkurs und bekommt den Probetrainings-Satz. Ohne diese Liste
+        // stuende bei neuen Angeboten "... Probetraining in der Online
+        // Personal Training" im Formular.
+        kursVorlage = EINZEL_VORLAGEN[k]
+          || ('Hallo Marco, ich interessiere mich für ein kostenloses Probetraining in der '
+              + k + '. Wann wäre das möglich?');
         msg.value = kursVorlage;
       }
     });
