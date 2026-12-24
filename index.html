@@ -472,6 +472,15 @@
   .price-row-trial b{color:var(--flip);}
   .class-card .btn{width:100%; justify-content:center;}
   .class-note{font-size:11.5px; color:var(--ink-soft); margin:12px 0 0; text-align:center;}
+  /* Das Band laesst sich wegklicken, und wer direkt auf #personal-training
+     springt, sieht es womoeglich gar nicht. Darum hier noch einmal. */
+  .pausen-notiz{
+    font-size:13px; color:var(--ink); text-align:center;
+    margin:22px auto 0; max-width:60ch;
+    background:var(--yellow-tint); border:2px solid var(--ink);
+    border-radius:var(--r-field); padding:12px 18px;
+  }
+  .pausen-notiz[hidden]{display:none;}
 
   .consent-note{
     margin-top:26px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
@@ -1168,10 +1177,10 @@
         },
         {
           "@type": "Question",
-          "name": "Gibt es Ferien oder Kurspausen?",
+          "name": "Gibt es Ferien oder Trainingspausen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen."
+            "text": "Ja, geplante Trainingspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen."
           }
         }
       ]
@@ -1214,7 +1223,7 @@
         </nav>
         <div class="pausen" id="pausen">
           <div class="pausen-inner">
-            <span class="pausen-label" id="pausen-label">Kurspausen</span>
+            <span class="pausen-label" id="pausen-label">Trainingspausen</span>
             <span class="pausen-liste" id="pausen-liste">2.–16. März 2027 · 1. Juni – 20. Juli 2027</span>
             <button class="pausen-zu" type="button" id="pausen-zu" aria-label="Hinweis ausblenden">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -1485,6 +1494,7 @@
               <p class="class-note">Du brauchst etwa 2 × 2 m Platz, eine Matte und ein Handy oder einen Laptop.</p>
             </div>
           </div>
+          <p class="pausen-notiz" id="pt-pausen">In den Trainingspausen (2.–16. März 2027 und 1. Juni – 20. Juli 2027) biete ich auch kein Personal Training an — vor Ort nicht und online nicht.</p>
         </section>
 
         <!-- ===== ERSTES TRAINING ===== -->
@@ -1610,8 +1620,8 @@
               <div class="faq-answer"><p>Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet.</p></div>
             </details>
             <details class="faq-item reveal">
-              <summary>Gibt es Ferien oder Kurspausen?</summary>
-              <div class="faq-answer"><p>Ja, geplante Kurspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen.</p><p id="faq-pausen">Aktuell geplant: 2.–16. März 2027 und 1. Juni – 20. Juli 2027. In dieser Zeit finden keine <a href="#kurse">Kurse</a> statt.</p></div>
+              <summary>Gibt es Ferien oder Trainingspausen?</summary>
+              <div class="faq-answer"><p>Ja, geplante Trainingspausen kündige ich rechtzeitig hier auf der Website an — ganz oben auf der Seite und hier in den häufigen Fragen.</p><p id="faq-pausen">Aktuell geplant: 2.–16. März 2027 und 1. Juni – 20. Juli 2027. In dieser Zeit findet gar kein Training statt — weder die Kurse noch Personal Training, online genauso wenig.</p></div>
             </details>
           </div>
         </section>
@@ -1816,14 +1826,15 @@
        2. Unten beim passenden Element den Dateinamen statt null eintragen.
      Mehr ist nicht noetig. Fehlt eine Datei oder stimmt der Name nicht,
      zeigt die Karte von selbst wieder ihr Symbol. */
-  /* ================= KURSPAUSEN =================
-     Einzige Pflegestelle: diese Liste. Daten als JJJJ-MM-TT, "bis"
+  /* ================= TRAININGSPAUSEN =================
+     Einzige Pflegestelle: diese Liste. Sie gilt fuer alles: Kurse,
+     Personal Training und Online Personal Training. Daten als JJJJ-MM-TT, "bis"
      zaehlt als letzter Tag ohne Kurs mit. Abgelaufene Eintraege
      verschwinden von selbst, deshalb muss hier nichts aufgeraeumt
      werden. Ist die Liste leer oder alles vorbei, faellt das Band weg.
      Im Markup stehen die Pausen zusaetzlich ausgeschrieben, damit sie
      auch ohne JavaScript und fuer Suchmaschinen dastehen. */
-  const KURSPAUSEN = [
+  const TRAININGSPAUSEN = [
     { von: '2027-03-02', bis: '2027-03-16' },
     { von: '2027-06-01', bis: '2027-07-20' }
   ];
@@ -1867,22 +1878,26 @@
     const jetzt = heute || new Date();
     const stichtag = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
 
-    const offen = KURSPAUSEN
+    const offen = TRAININGSPAUSEN
       .filter(pz => tagAus(pz.bis) >= stichtag)
       .sort((a,b) => tagAus(a.von) - tagAus(b.von));
 
-    // Der Satz in der FAQ kommt aus derselben Liste.
-    const faq = document.getElementById('faq-pausen');
-    if(faq){
-      if(offen.length){
-        faq.textContent = 'Aktuell geplant: '
-          + offen.map(pz => zeitraumText(pz.von, pz.bis)).join(' und ')
-          + '. In dieser Zeit finden keine Kurse statt.';
-        faq.hidden = false;
-      }else{
-        faq.hidden = true;
-      }
-    }
+    // Die Saetze in der FAQ und beim Personal Training kommen aus
+    // derselben Liste, damit sie nicht auseinanderlaufen koennen.
+    const liste = offen.map(pz => zeitraumText(pz.von, pz.bis)).join(' und ');
+    const saetze = {
+      'faq-pausen': 'Aktuell geplant: ' + liste + '. In dieser Zeit findet gar kein '
+                  + 'Training statt — weder die Kurse noch Personal Training, '
+                  + 'online genauso wenig.',
+      'pt-pausen':  'In den Trainingspausen (' + liste + ') biete ich auch kein '
+                  + 'Personal Training an — vor Ort nicht und online nicht.'
+    };
+    Object.keys(saetze).forEach(function(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      if(offen.length){ el.textContent = saetze[id]; el.hidden = false; }
+      else { el.hidden = true; }
+    });
 
     if(!band) return { sichtbar:false, grund:'kein Band' };
     if(!offen.length){
@@ -1897,8 +1912,8 @@
     });
     if(offen.length > 2) stuecke.push('+' + (offen.length - 2) + ' weitere');
 
-    const label = laeuft ? 'Gerade Kurspause'
-                         : (offen.length > 1 ? 'Kurspausen' : 'Kurspause');
+    const label = laeuft ? 'Gerade Trainingspause'
+                         : (offen.length > 1 ? 'Trainingspausen' : 'Trainingspause');
     document.getElementById('pausen-label').textContent = label;
     document.getElementById('pausen-liste').textContent = stuecke.join(' · ');
 
