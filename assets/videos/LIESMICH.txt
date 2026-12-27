@@ -1,25 +1,47 @@
 TRAININGSCLIPS FUER DIE SKILL-REIHE
 ===================================
 
-Hier kommen die kurzen Clips rein, die in der Reihe "Vom ersten Rad bis
-zum Salto" laufen. Sie laufen stumm, in Schleife und starten erst, wenn
-die Karte beim Scrollen in Sichtweite kommt.
+Hier kommen die kurzen Clips rein, die in den Skill-Reihen laufen:
+"Vom ersten Rad bis zum Salto" auf der Startseite sowie die Reihen auf
+calisthenics.html und tricking.html. Sie laufen stumm, in Schleife und
+starten erst, wenn die Karte beim Scrollen in Sichtweite kommt.
+
+Auf den beiden Unterseiten stehen auf den Karten im Moment nur Nummer
+und Name - dort ist der Clip das Bild dazu und darum besonders wichtig.
 
 
 SO SCHALTEST DU EINEN CLIP FREI
 -------------------------------
 
 1. Datei hier ablegen, zum Beispiel:  rad.mp4
-2. In index.html die Liste TRAININGSCLIPS suchen (im Skript ganz unten)
-   und den Dateinamen statt null eintragen:
+2. In assets/site.js die Liste TRAININGSCLIPS suchen und den Dateinamen
+   statt null eintragen:
 
        'rad':         'rad.mp4',
        'handstand':   null,
        ...
 
 Fertig. Du kannst auch nur einen einzigen Clip eintragen, die anderen
-Karten behalten dann ihr Symbol. Stimmt ein Dateiname nicht, faellt die
-Karte von selbst auf ihr Symbol zurueck - kaputt geht nichts.
+Karten bleiben wie sie sind. Stimmt ein Dateiname nicht, faellt die
+Karte von selbst zurueck - kaputt geht nichts.
+
+
+DIESE PLAETZE GIBT ES
+---------------------
+
+Startseite, Reihe "Vom ersten Rad bis zum Salto":
+
+    rad   handstand   bogengang   flick-flack   salto
+
+calisthenics.html:
+
+    calis-handstand   calis-l-sit      calis-back-lever
+    calis-front-lever calis-muscle-up
+
+tricking.html:
+
+    trick-butterfly-kick   trick-aerial          trick-540-kick
+    trick-raiz             trick-butterfly-twist trick-cork
 
 
 WIE DIE DATEIEN AUSSEHEN SOLLTEN

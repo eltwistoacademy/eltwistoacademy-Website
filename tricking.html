@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- ERZEUGT VON tools/unterseiten.py — NICHT VON HAND AENDERN.
+     Inhalt: tools/unterseiten/tricking.part.html und tricking.kopf.txt
+     Danach: python3 tools/unterseiten.py -->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* Browser merken sich die Scrollposition und stellen sie beim erneuten
+     Oeffnen wieder her. Auf dem Handy bleibt der Tab offen, also landete
+     jemand, der zuletzt beim Kontaktformular war, beim naechsten Aufruf
+     wieder dort statt am Seitenanfang.
+
+     Muss hier oben im head stehen und nicht beim uebrigen Skript am
+     Seitenende: dort hat der Browser schon gescrollt.
+
+     Betrifft nur das Wiederherstellen. Ein Link mit Anker (#kurse,
+     #kontakt) springt weiterhin ganz normal an die richtige Stelle. */
+  try{
+    if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }catch(e){}
+</script>
+<meta name="description" content="Tricking-Einzeltraining bei der eltwistoacademy: Butterfly Kick, Aerial, 540 Kick, Raiz, Butterfly Twist und Cork. Vor Ort in Teltow und Berlin oder online per Videoanruf.">
+
+<link rel="canonical" href="https://www.eltwistoacademy.de/tricking.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Marco Ranaldi">
+<meta name="geo.region" content="DE-BB">
+<meta name="geo.placename" content="Teltow, Berlin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eltwistoacademy">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://www.eltwistoacademy.de/tricking.html">
+<meta property="og:title" content="Tricking Training in Teltow & Berlin — eltwistoacademy">
+<meta property="og:description" content="Tricking-Einzeltraining bei der eltwistoacademy: Butterfly Kick, Aerial, 540 Kick, Raiz, Butterfly Twist und Cork. Vor Ort in Teltow und Berlin oder online per Videoanruf.">
+<meta property="og:image" content="https://www.eltwistoacademy.de/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tricking Training in Teltow & Berlin — eltwistoacademy</title>
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F3F4EE">
+<!-- Schriften liegen lokal im Ordner assets/fonts, es wird nichts von Google nachgeladen. -->
+<link rel="preload" href="assets/fonts/bricolage-grotesque-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<!-- Strukturierte Daten fuer Suchmaschinen: Betrieb, beide Trainingsorte,
+     Kurse mit Zeiten und Preisen, Personal Training und die FAQ.
+     Die FAQ-Eintraege sind aus dem sichtbaren Seitentext erzeugt - bei
+     Aenderungen an den Fragen bitte hier mitziehen. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.eltwistoacademy.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tricking Training in Teltow & Berlin",
+          "item": "https://www.eltwistoacademy.de/tricking.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.eltwistoacademy.de/tricking.html#angebot1",
+      "name": "Tricking Einzeltraining",
+      "serviceType": "Tricking Personal Training",
+      "description": "Tricking-Einzeltraining nach Absprache — Kicks aus dem Kampfsport, Flips aus dem Turnen und Twists, zu Kombinationen zusammengesetzt. Aufbau über Grundkicks, Rad und Sprungkraft, trainiert auf der Matte mit Sicherung.",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/tricking.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "EUR",
+        "category": "Pro Einheit",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/tricking.html"
+      },
+      "areaServed": [
+        {
+          "@id": "https://www.eltwistoacademy.de/#teltow"
+        },
+        {
+          "@id": "https://www.eltwistoacademy.de/#berlin"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.eltwistoacademy.de/tricking.html#angebot2",
+      "name": "Tricking online",
+      "serviceType": "Online Personal Training Tricking",
+      "description": "Tricking-Einzeltraining per Videoanruf, 45 Minuten — Kicktechnik, Beweglichkeit für hohe Kicks, Sprungkraft und Timing. Flips und Twists werden ausschließlich vor Ort auf der Matte trainiert.",
+      "provider": {
+        "@id": "https://www.eltwistoacademy.de/#organisation"
+      },
+      "url": "https://www.eltwistoacademy.de/tricking.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "40.00",
+        "priceCurrency": "EUR",
+        "category": "Pro Einheit (45 Minuten)",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eltwistoacademy.de/tricking.html"
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "name": "Videoanruf",
+        "serviceUrl": "https://www.eltwistoacademy.de/tricking.html"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "DE"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+  <div class="site" id="site">
+
+        <!-- ===== NAV ===== -->
+        <nav class="nav">
+          <a class="logo" href="index.html" aria-label="Zum Seitenanfang"><img src="assets/logo.png" alt="eltwistoacademy Logo" class="logo-icon" width="111" height="120"><b>eltwisto</b><span>academy</span></a>
+          <div class="nav-links">
+            <a href="index.html#kurse">Kurse</a>
+            <a href="index.html#personal-training">Personal Training</a>
+            <a href="calisthenics.html">Calisthenics</a>
+            <a href="tricking.html" aria-current="page">Tricking</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="index.html#kontakt">Kontakt</a>
+          </div>
+          <button class="burger" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mmenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </nav>
+        <div class="pausen" id="pausen">
+          <div class="pausen-inner">
+            <span class="pausen-label" id="pausen-label">Trainingspausen</span>
+            <span class="pausen-liste" id="pausen-liste">2.–16. März 2027 · 1. Juni – 20. Juli 2027</span>
+            <button class="pausen-zu" type="button" id="pausen-zu" aria-label="Hinweis ausblenden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="menu-backdrop" id="mbackdrop" onclick="closeMenu()"></div>
+        <div class="mobile-menu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
+          <div class="menu-head">
+            <button class="menu-close" onclick="closeMenu()" aria-label="Menü schließen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+          </div>
+          <a href="index.html#top">Startseite</a>
+          <a href="index.html#kurse">Kurse</a>
+          <a href="index.html#personal-training">Personal Training</a>
+          <a href="calisthenics.html">Calisthenics</a>
+          <a href="tricking.html" aria-current="page">Tricking</a>
+          <a href="index.html#erstes-training">Dein erstes Training</a>
+          <a href="index.html#standorte">Standorte</a>
+          <a class="sub" href="index.html#teltow">↳ Teltow</a>
+          <a class="sub" href="index.html#berlin">↳ Berlin</a>
+          <a href="index.html#faq">Häufige Fragen</a>
+          <a href="index.html#kontakt">Kontakt</a>
+        </div>
+
+        <!-- ===== KOPF DER SEITE ===== -->
+        <header class="hero">
+          <div class="hero-inner">
+            <p class="eyebrow reveal">Kicks, Flips &amp; Twists</p>
+            <h1 class="reveal">Tricking.</h1>
+            <p class="hero-sub reveal">Kicks aus dem Kampfsport, Flips aus dem Turnen, Drehungen aus dem Breakdance — und am Ende deine eigene Kombination daraus. Tricking hat keine Wettkampfregeln: es zählt, wie sauber und wie du es machst.</p>
+            <div class="cta-row reveal">
+              <a class="btn btn-primary" href="index.html?anfrage=Tricking%201%3A1#kontakt">Tricking anfragen</a>
+            </div>
+          </div>
+        </header>
+
+        <!-- ===== TRICKING ===== -->
+        <!-- Teilt sich das rosa Band mit Calisthenics und rundet es unten ab.
+             Die Begriffe sind bewusst die englischen aus der Szene (Butterfly
+             Kick, 540, Raiz, Cork) — anders sucht und benennt sie niemand. -->
+        <section class="tricking solo" id="tricking">
+          <div class="skill-row nur-namen">
+            <div class="skill reveal" data-skill="trick-butterfly-kick">
+              <span class="skill-n">01</span>
+              <b>Butterfly Kick</b>
+            </div>
+
+            <div class="skill reveal" data-skill="trick-aerial">
+              <span class="skill-n">02</span>
+              <b>Aerial</b>
+            </div>
+
+            <div class="skill reveal" data-skill="trick-540-kick">
+              <span class="skill-n">03</span>
+              <b>540 Kick</b>
+            </div>
+
+            <div class="skill reveal" data-skill="trick-raiz">
+              <span class="skill-n">04</span>
+              <b>Raiz</b>
+            </div>
+
+            <div class="skill reveal" data-skill="trick-butterfly-twist">
+              <span class="skill-n">05</span>
+              <b>Butterfly Twist</b>
+            </div>
+
+            <div class="skill reveal" data-skill="trick-cork">
+              <span class="skill-n">06</span>
+              <b>Cork</b>
+            </div>
+          </div>
+
+          <div class="class-grid">
+            <div class="class-card reveal" id="tricking-1zu1">
+              <div class="class-top">
+                <h3>Tricking 1:1 <span class="new-badge">Neu</span></h3>
+              </div>
+              <div class="class-schedule">
+                <div class="schedule-row">
+                  <span class="day-mono">1:1</span>
+                  <span class="row-time">Termin nach Absprache</span>
+                </div>
+              </div>
+              <p class="class-desc">Wir fangen bei Sprungkraft, Rad und sauberen Grundkicks an und bauen von da aus auf — immer auf der Matte und mit Sicherung. Vorerfahrung aus Kampfsport oder Turnen hilft, ist aber keine Bedingung.</p>
+              <div class="price-table">
+                <div class="price-row"><span>Pro Einheit</span><b>90,00 €</b></div>
+                <p class="class-desc" style="margin:14px 0 0;"><b>Absage &amp; Ausfallhonorar:</b> Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet (45,00&nbsp;€).</p>
+              </div>
+              <a class="btn btn-primary" href="index.html?anfrage=Tricking%201%3A1#kontakt">Tricking anfragen</a>
+              <p class="class-note">Das kostenlose Probetraining gilt für die Gruppenkurse.</p>
+            </div>
+
+            <div class="class-card reveal" id="tricking-online">
+              <div class="class-top">
+                <h3>Tricking online</h3>
+                <span class="age-badge">Von zu Hause</span>
+              </div>
+              <div class="class-schedule">
+                <div class="schedule-row">
+                  <span class="day-mono">ONLINE</span>
+                  <span class="row-time">Termin nach Absprache</span>
+                </div>
+              </div>
+              <p class="class-desc">Per Videoanruf üben wir das, was ohne Sicherung geht: Kicktechnik, Beweglichkeit für hohe Kicks, Sprungkraft und Timing. <b>Alles, was sich in der Luft dreht, bleibt im Training vor Ort</b> — Flips und Twists gehören auf die Matte.</p>
+              <div class="price-table">
+                <div class="price-row"><span>Pro Einheit (45 Min.)</span><b>40,00 €</b></div>
+                <p class="class-desc" style="margin:14px 0 0;"><b>Absage &amp; Ausfallhonorar:</b> Bestätigte Termine können bis 24&nbsp;Stunden vor Trainingsbeginn kostenfrei abgesagt werden. Bei späterer Absage oder Nichterscheinen werden 50&nbsp;% des Preises berechnet (20,00&nbsp;€).</p>
+              </div>
+              <a class="btn btn-primary" href="index.html?anfrage=Tricking%20online#kontakt">Online anfragen</a>
+              <p class="class-note">Du brauchst etwa 3 × 3 m freien Platz und ein Handy oder einen Laptop.</p>
+            </div>
+          </div>
+
+          <p class="pausen-notiz" id="calis-pausen">In den Trainingspausen (2.–16. März 2027 und 1. Juni – 20. Juli 2027) gibt es auch kein Calisthenics- und kein Tricking-Training — vor Ort nicht und online nicht.</p>
+        </section>
+
+        <!-- ===== ZURUECK ZUM KONTAKT ===== -->
+        <!-- Das Formular steht nur auf der Startseite. Der Knopf nimmt das
+             Angebot in der Adresse mit und fuellt es dort vor. -->
+        <section class="cta-band zurueck">
+          <p class="eyebrow reveal">Kontakt</p>
+          <h2 class="reveal">Klingt nach dir?</h2>
+          <p class="reveal">Schreib mir, ruf an oder schick eine WhatsApp — wir finden einen Termin, der passt.</p>
+          <div class="cta-row reveal" style="justify-content:center;">
+            <a class="btn btn-primary" href="index.html?anfrage=Tricking%201%3A1#kontakt">Tricking anfragen</a>
+            <a class="btn btn-ghost" href="mailto:eltwisto.marco@gmail.com">eltwisto.marco@gmail.com</a>
+            <a class="btn btn-ghost" href="tel:+4915161525298">0151 61525298</a>
+          </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+          <div class="logo" style="justify-content:center;"><img src="assets/logo.png" alt="eltwistoacademy Logo" class="logo-icon" width="111" height="120"><b>eltwisto</b><span>academy</span></div>
+          <div class="foot-links">
+            <a href="index.html#datenschutz">Datenschutzerklärung</a>
+            <a href="index.html#impressum">Impressum</a>
+          </div>
+          <div class="copy">© 2026 eltwistoacademy</div>
+        </footer>
+
+  </div>
+
+  <!-- WhatsApp-Button: reiner Link, laedt nichts von WhatsApp vor dem Antippen -->
+  <a class="wa-float" href="https://wa.me/4915161525298?text=Hallo%20Marco%2C%20ich%20habe%20eine%20Frage%20zur%20eltwistoacademy." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben (öffnet WhatsApp)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c.3 2 2 4 4.2 4.8l1-1 1.8.8-.3 1.4c-3.2.2-6.9-3.4-6.9-6.4l1.4-.3.8 1.8z" fill="currentColor" stroke="none"/></svg>
+    <span>WhatsApp</span>
+  </a>
+<script src="assets/site.js"></script>
+
+</body>
+</html>
