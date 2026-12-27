@@ -58,8 +58,9 @@ SEITEN = {
              u"Sprungkraft, trainiert auf der Matte mit Sicherung.", False),
             (u"Tricking online", u"Online Personal Training Tricking", "40.00", u"Pro Einheit (45 Minuten)",
              u"Tricking-Einzeltraining per Videoanruf, 45 Minuten — Kicktechnik, Beweglichkeit für "
-             u"hohe Kicks, Sprungkraft und Timing. Flips und Twists werden ausschließlich vor Ort "
-             u"auf der Matte trainiert.", True),
+             u"hohe Kicks, Sprungkraft und Timing. Bereits beherrschte Tricks werden online an "
+             u"Form, Höhe und Landung verfeinert; neu gelernt werden Flips und Twists vor Ort "
+             u"auf der Matte mit Sicherung.", True),
         ],
     },
 }
