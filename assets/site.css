@@ -151,6 +151,10 @@
   .nav-links a{
     text-decoration:none; padding:8px 14px; border-radius:99px;
     border:2px solid transparent; transition:.15s;
+    /* Kein Umbruch: "Personal Training" und "Akrobatikkurse" sollen je eine
+       Zeile bleiben, sonst wird die Leiste hoch und die Punkte rutschen
+       gegeneinander. Passt es nicht mehr, greift das Burger-Menue. */
+    white-space:nowrap;
   }
   .nav-links a:hover{background:var(--flip-tint); border-color:var(--ink);}
   /* Letzter Punkt ist der Kontakt — der darf als gefuellter Knopf auffallen. */
@@ -793,11 +797,11 @@
   @container site (min-width: 780px){
     .hero-sub{font-size:1.25rem;}
   }
-  /* Die Navigationsleiste braucht mit sechs Punkten (seit Calisthenics)
-     rund 615px neben dem Logo. Darunter wuerde "Personal Training"
-     umbrechen und der Schriftzug ins erste Menuewort laufen — bis hierhin
-     bleibt deshalb das Burger-Menue stehen. */
-  @container site (min-width: 860px){
+  /* Die Navigationsleiste braucht mit sechs Punkten rund 670px neben dem
+     Logo (seit "Akrobatikkurse" statt "Kurse" gut 70px mehr als vorher).
+     Mit Logo und Innenabstand sind das rund 880px — darunter liefe der
+     Schriftzug in den ersten Menuepunkt, dort bleibt das Burger-Menue. */
+  @container site (min-width: 920px){
     .nav-links{display:flex;}
     .burger{display:none;}
     .mobile-menu, .menu-backdrop{display:none;}
