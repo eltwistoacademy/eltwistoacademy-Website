@@ -47,7 +47,7 @@ SEITEN = {
         "klasse": "tricking",
         "titel": u"Tricking Training in Teltow & Berlin — eltwistoacademy",
         "beschreibung": (u"Tricking-Einzeltraining bei der eltwistoacademy: Butterfly Kick, Aerial, "
-                         u"540 Kick, Raiz, Cheat Gainer und Cork. Vor Ort in Teltow und Berlin "
+                         u"540 Kick, Raiz, Touchdown Raiz, Cheat Gainer und Cork. Vor Ort in Teltow und Berlin "
                          u"oder online per Videoanruf."),
         "knopf": u"Tricking anfragen",
         "anfrage": u"Tricking 1:1",

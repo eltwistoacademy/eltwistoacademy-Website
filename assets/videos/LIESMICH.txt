@@ -41,7 +41,8 @@ calisthenics.html:
 tricking.html:
 
     trick-butterfly-kick   trick-aerial          trick-540-kick
-    trick-raiz             trick-cheat-gainer    trick-cork
+    trick-raiz             trick-touchdown-raiz  trick-cheat-gainer
+    trick-cork
 
 
 WIE DIE DATEIEN AUSSEHEN SOLLTEN
