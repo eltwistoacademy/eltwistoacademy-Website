@@ -37,7 +37,7 @@ SEITEN = {
              u"Calisthenics-Einzeltraining nach Absprache — Kraft mit dem eigenen Körpergewicht an "
              u"Boden und an der Stange. Ziele wie Handstand, Front Lever, Back Lever und Muscle-up "
              u"werden über saubere Vorstufen aufgebaut.", False),
-            (u"Calisthenics online", u"Online Personal Training Calisthenics", "50.00", u"Pro Einheit (45 Minuten)",
+            (u"Calisthenics online", u"Online Personal Training Calisthenics", "40.00", u"Pro Einheit (45 Minuten)",
              u"Calisthenics-Einzeltraining per Videoanruf, 45 Minuten — Zugkraft, Stützkraft, "
              u"Körperspannung und Technik. Für Front Lever, Back Lever und Muscle-up wird zu Hause "
              u"eine Klimmzugstange gebraucht.", True),
@@ -56,7 +56,7 @@ SEITEN = {
              u"Tricking-Einzeltraining nach Absprache — Kicks aus dem Kampfsport, Flips aus dem "
              u"Turnen und Twists, zu Kombinationen zusammengesetzt. Aufbau über Grundkicks, Rad und "
              u"Sprungkraft, trainiert auf der Matte mit Sicherung.", False),
-            (u"Tricking online", u"Online Personal Training Tricking", "50.00", u"Pro Einheit (45 Minuten)",
+            (u"Tricking online", u"Online Personal Training Tricking", "40.00", u"Pro Einheit (45 Minuten)",
              u"Tricking-Einzeltraining per Videoanruf, 45 Minuten — Kicktechnik, Beweglichkeit für "
              u"hohe Kicks, Sprungkraft und Timing. Bereits beherrschte Tricks werden online an "
              u"Form, Höhe und Landung verfeinert; neu gelernt werden Flips und Twists vor Ort "
