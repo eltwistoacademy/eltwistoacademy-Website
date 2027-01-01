@@ -33,7 +33,7 @@ SEITEN = {
         "knopf": u"Calisthenics anfragen",
         "anfrage": u"Calisthenics 1:1",
         "dienste": [
-            (u"Calisthenics Einzeltraining", u"Calisthenics Personal Training", "100.00", u"Pro Einheit",
+            (u"Calisthenics Einzeltraining", u"Calisthenics Personal Training", "90.00", u"Pro Einheit",
              u"Calisthenics-Einzeltraining nach Absprache — Kraft mit dem eigenen Körpergewicht an "
              u"Boden und an der Stange. Ziele wie Handstand, Front Lever, Back Lever und Muscle-up "
              u"werden über saubere Vorstufen aufgebaut.", False),
@@ -47,12 +47,12 @@ SEITEN = {
         "klasse": "tricking",
         "titel": u"Tricking Training in Teltow & Berlin — eltwistoacademy",
         "beschreibung": (u"Tricking-Einzeltraining bei der eltwistoacademy: Butterfly Kick, Aerial, "
-                         u"540 Kick, Raiz, Butterfly Twist und Cork. Vor Ort in Teltow und Berlin "
+                         u"540 Kick, Raiz, Cheat Gainer und Cork. Vor Ort in Teltow und Berlin "
                          u"oder online per Videoanruf."),
         "knopf": u"Tricking anfragen",
         "anfrage": u"Tricking 1:1",
         "dienste": [
-            (u"Tricking Einzeltraining", u"Tricking Personal Training", "100.00", u"Pro Einheit",
+            (u"Tricking Einzeltraining", u"Tricking Personal Training", "90.00", u"Pro Einheit",
              u"Tricking-Einzeltraining nach Absprache — Kicks aus dem Kampfsport, Flips aus dem "
              u"Turnen und Twists, zu Kombinationen zusammengesetzt. Aufbau über Grundkicks, Rad und "
              u"Sprungkraft, trainiert auf der Matte mit Sicherung.", False),

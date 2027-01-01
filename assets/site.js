@@ -189,7 +189,7 @@
     'trick-aerial':          null,
     'trick-540-kick':        null,
     'trick-raiz':            null,
-    'trick-butterfly-twist': null,
+    'trick-cheat-gainer':    null,
     'trick-cork':            null
   };
 
