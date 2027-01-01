@@ -55,7 +55,7 @@
      auch ohne JavaScript und fuer Suchmaschinen dastehen. */
   const TRAININGSPAUSEN = [
     { von: '2027-03-02', bis: '2027-03-16' },
-    { von: '2027-06-01', bis: '2027-07-20' }
+    { von: '2027-06-01', bis: '2027-06-30' }
   ];
 
   const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli',
