@@ -840,3 +840,11 @@
   .nur-namen .skill-n{margin-bottom:4px;}
   .nur-namen .skill b{font-size:1.12rem;}
   .nur-namen .skill.has-clip{padding:18px 16px;}
+  /* Solange kein Clip drinsteckt, sind es reine Namensschilder. Sie hingen
+     wie alle Skill-Karten an flex:1 1 150px und fuellten jede Zeile aus — bei
+     sieben Tricks zog das die letzte Zeile auf zwei uebergrosse Karten
+     auseinander. Ohne Clip sind sie deshalb nur so breit wie ihr Name und
+     stehen mittig; mit Clip gilt wieder die Grundregel, weil der Clip eine
+     vernuenftige Breite braucht. */
+  .nur-namen:not(.mit-clip){justify-content:center; gap:12px;}
+  .nur-namen:not(.mit-clip) .skill{flex:0 1 auto; padding:16px 20px;}
